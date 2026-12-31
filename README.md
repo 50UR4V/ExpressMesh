@@ -1,49 +1,162 @@
 # ExpressMesh
 
-One firmware image for the RadioMaster Nomad (ESP32 + two LR1121) that is either:
+**ExpressLRS and MeshCore in one firmware image for the RadioMaster Nomad.**
 
-- **a normal ExpressLRS transmitter module** when a radio is attached, or
-- **a MeshCore Bluetooth companion** when it is powered on its own, used from the MeshCore phone app.
+Attach the Nomad to your radio and it is a normal ExpressLRS transmitter module. Power it on its own and it becomes a
+[MeshCore](https://github.com/meshcore-dev/MeshCore) node that you use from your phone over Bluetooth, so a group at an
+airfield can message each other without mobile coverage.
 
-Based on **ExpressLRS 3.6.4**, so it links with receivers on 3.x (not 4.x).
+> [!WARNING]
+> **This is a prototype. Do not fly with it.** It has only been tested on one module, on the bench, at 10 mW.
+> Full power, failsafe and range have not been tested.
+>
+> Never power the module without an antenna or dummy load on **every** port.
 
-It is meant for a group coordinating at an airfield. Mesh mode does not talk to ELRS receivers.
+## How it works
 
-> **Prototype. On a real Nomad, Bluetooth pairing, a 2.4 GHz ELRS link and switching between modes work on the bench at 10 mW. Mesh messaging, 900 MHz ELRS, full power and range are untested.** Do not fly with it until ELRS mode has been bench- and range-tested.
-> Never power the module without an antenna or dummy load on every port.
+| At power-on | What the module does |
+|---|---|
+| Radio attached | Starts ExpressLRS and stays in it |
+| No radio attached | Starts ExpressLRS, hears no radio for 10 seconds, then restarts into mesh mode |
+
+ExpressLRS always starts first, including after a crash or brownout. The two modes never run at the same time, and
+nothing is added to the ExpressLRS main loop, timer or radio interrupts.
+
+To leave mesh mode, power-cycle the module with the radio attached. Attaching a running radio, or holding button 1 for
+3 seconds, is also meant to work but has not been tested yet.
+
+Mesh mode does not talk to ELRS receivers. More detail is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Status
+
+| Feature | State |
+|---|---|
+| Bluetooth pairing with the MeshCore Android app | Works |
+| 2.4 GHz ELRS link to a 3.x receiver | Works on the bench at 10 mW |
+| Switching modes at power-on, with ELRS settings kept | Works |
+| Sending and receiving mesh messages | Not tested, needs a second MeshCore device |
+| 900 MHz ELRS modes | Not tested |
+| Full power, failsafe and range | Not tested |
+
+The full checklist is in [docs/BENCH-TEST.md](docs/BENCH-TEST.md).
+
+## What you need
+
+- A RadioMaster Nomad (ESP32 with two LR1121 radios). No other module is supported.
+- Receivers on **ExpressLRS 3.x**. This is based on 3.6.4 and will not link to 4.x receivers.
+- macOS or Linux with git, Python 3 and about 2 GB of free space. Builds have only been tested on macOS.
+- For mesh mode, the MeshCore phone app.
 
 ## Build
 
-Needs git, Python 3 and about 2 GB for the toolchain.
+There are no prebuilt images yet.
 
 ```bash
+git clone https://github.com/50UR4V/ExpressMesh.git
+cd ExpressMesh
 scripts/setup.sh
+```
+
+**Set your regulatory domain before building.** The default is `IN_866` (India). To change it, edit
+`ExpressLRS/src/user_defines.txt` and leave exactly one 900 MHz `Regulatory_Domain` line uncommented. It must match your
+receivers, or 900 MHz modes will not link.
+
+Then build the 10 mW test image:
+
+```bash
 scripts/build.sh test
 ```
 
-| Command | Result |
+| Command | Output in `firmware/` | Use |
+|---|---|---|
+| `scripts/build.sh test` | `nomad-mesh-10mW-test.bin` | Limited to 10 mW in both modes. **Start here.** |
+| `scripts/build.sh mesh` | `nomad-mesh.bin` | Full power |
+| `scripts/build.sh standard` | `nomad-standard.bin` | ExpressLRS without mesh mode, for comparison |
+
+## Flash
+
+Connect the module by USB with antennas fitted, and replace `<port>` with its serial port, for example
+`/dev/cu.usbserial-0001`. Build first, because that also downloads the flashing tool.
+
+1. **Back up the whole module.** This only reads from it.
+
+   ```bash
+   scripts/backup.sh <port>
+   ```
+
+   Keep the backup private. It can contain your WiFi password and binding ID.
+
+2. **Keep your binding (optional).** If the module was running ELRS 3.x, copy its binding ID into the new image so your
+   receivers do not need rebinding. This writes `firmware/nomad-mesh-10mW-test-bound.bin`.
+
+   ```bash
+   scripts/copy_binding.py backups/<date>/flash.bin firmware/nomad-mesh-10mW-test.bin
+   ```
+
+3. **Flash the image.** Use the `-bound.bin` file instead if you made one.
+
+   ```bash
+   .venv/bin/python ~/.platformio/packages/tool-esptoolpy/esptool.py --chip esp32 --port <port> write_flash 0x10000 firmware/nomad-mesh-10mW-test.bin
+   ```
+
+If the module was running ELRS 4.x, its saved settings will be erased, because 3.x and 4.x store them differently.
+
+To go back to exactly what you had before:
+
+```bash
+.venv/bin/python ~/.platformio/packages/tool-esptoolpy/esptool.py --chip esp32 --port <port> write_flash --flash_mode keep --flash_freq keep --flash_size keep 0 backups/<date>/flash.bin
+```
+
+## Use mesh mode
+
+1. Power the module with no radio attached and wait about 15 seconds. The LED blinks blue while it waits for the app.
+2. In the MeshCore app, connect to `MeshCore-…` with PIN `123456`. The LED turns green.
+3. **Change the PIN in the app, then power-cycle the module.** Until you do, anyone nearby can connect to your node.
+4. Set the same radio settings on every device in the group.
+
+| Setting | Default |
 |---|---|
-| `scripts/build.sh test` | 10 mW cap in both modes, mesh log on USB serial. **Use this first.** |
-| `scripts/build.sh mesh` | Full-power ELRS + mesh |
-| `scripts/build.sh standard` | Plain ELRS, no mesh code, for comparison |
+| Frequency | 866.688 MHz |
+| Bandwidth | 62.5 kHz |
+| Spreading factor | 8 |
+| Coding rate | 5 |
 
-Images are written to `firmware/`, which is not committed.
+These defaults were chosen for India's 865-867 MHz band and are not an official MeshCore preset. Mesh settings are
+separate from the ELRS regulatory domain, and the app does not stop you choosing a frequency that is illegal where you are.
 
-`scripts/backup.sh <port>` saves and verifies the module's whole flash. `scripts/copy_binding.py <backup> <image>` then makes a
-`*-bound.bin` that keeps the module's binding ID, so receivers need no rebinding.
+## Radio rules
 
-## Layout
+You are responsible for using a frequency, power and duty cycle that are legal in your country. The limits for the
+default settings have not been confirmed, including for India.
+
+## Project layout
 
 | Path | Contents |
 |---|---|
-| `meshmode/` | Mesh mode code. `core/` is vendored MeshCore |
-| `patches/elrs-hooks.patch` | The small changes to ExpressLRS itself |
-| `scripts/` | Setup and build |
-| `docs/ARCHITECTURE.md` | How it works, sizes, known gaps |
-| `docs/BENCH-TEST.md` | First power-on checklist |
-| `docs/DEVELOPMENT.md` | Editing workflow, pinned versions, status |
-| `ExpressLRS/` | Created by `setup.sh`, not committed |
+| [`meshmode/`](meshmode) | Mesh mode. `core/` is a copy of MeshCore with small changes |
+| [`patches/elrs-hooks.patch`](patches/elrs-hooks.patch) | The changes made to ExpressLRS |
+| [`scripts/`](scripts) | Setup, build, backup and binding tools |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Design, memory use and known gaps |
+| [`docs/BENCH-TEST.md`](docs/BENCH-TEST.md) | Test checklist and results |
+| [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) | Editing workflow and pinned versions |
 
-## Licence
+`ExpressLRS/`, `firmware/` and `backups/` are created locally and are not committed.
 
-GPL-3.0, following ExpressLRS. MeshCore is MIT (`meshmode/core/LICENSE-MeshCore.txt`).
+## Contributing
+
+Test results are the most useful contribution right now, especially mesh messaging between two devices and 900 MHz ELRS.
+Open an issue with your build type, receiver version and what you saw. Never attach a flash backup or a `-bound.bin`
+file, because they contain your binding ID and possibly your WiFi password.
+
+Code changes must not slow ExpressLRS down or change its partition table. See
+[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+
+## Licence and credits
+
+ExpressMesh is licensed under [GPL-3.0](LICENSE), following ExpressLRS. It comes with no warranty.
+
+- [ExpressLRS](https://github.com/ExpressLRS/ExpressLRS), GPL-3.0
+- [MeshCore](https://github.com/meshcore-dev/MeshCore), [MIT](meshmode/core/LICENSE-MeshCore.txt)
+- [Ed25519 by Orson Peters](https://github.com/orlp/ed25519), [zlib](meshmode/core/LICENSE-ed25519.txt)
+
+This is an independent project. It is not affiliated with or endorsed by ExpressLRS, MeshCore or RadioMaster.

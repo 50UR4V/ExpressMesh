@@ -13,9 +13,9 @@ First run on the 3.6.4 base: 2026-12-31, USB power, no radio attached, two boots
 
 If a 4.x build has run on the module, restore the original backup first: 4.x erases the settings 3.x had saved.
 
-Flash the app only (use the `-bound.bin` from `scripts/copy_binding.py` to keep the binding): `esptool.py --chip esp32 --port <port> write_flash 0x10000 firmware/nomad-mesh-10mW-test.bin`
+Flash the app only (use the `-bound.bin` from `scripts/copy_binding.py` to keep the binding): `.venv/bin/python ~/.platformio/packages/tool-esptoolpy/esptool.py --chip esp32 --port <port> write_flash 0x10000 firmware/nomad-mesh-10mW-test.bin`
 
-Restore the original (done and verified on 2026-12-31): `esptool.py --chip esp32 --port <port> write_flash --flash_mode keep --flash_freq keep --flash_size keep 0 backups/<date>/flash.bin`
+Restore the original (done and verified on 2026-12-31): `.venv/bin/python ~/.platformio/packages/tool-esptoolpy/esptool.py --chip esp32 --port <port> write_flash --flash_mode keep --flash_freq keep --flash_size keep 0 backups/<date>/flash.bin`
 
 ## Mesh mode
 
