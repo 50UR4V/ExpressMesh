@@ -1,0 +1,5 @@
+/ExpressLRS/
+/firmware/
+/.venv/
+*.log
+.DS_Store

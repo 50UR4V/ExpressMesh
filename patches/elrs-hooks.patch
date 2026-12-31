@@ -1,0 +1,123 @@
+diff --git a/src/lib/POWERMGNT/POWERMGNT.h b/src/lib/POWERMGNT/POWERMGNT.h
+index 159a922a..982d1385 100644
+--- a/src/lib/POWERMGNT/POWERMGNT.h
++++ b/src/lib/POWERMGNT/POWERMGNT.h
+@@ -89,6 +89,12 @@ public:
+     static PowerLevels_e getMaxPower() {
+         PowerLevels_e power;
+         power = MaxPower;
++        #if defined(MESH_TEST) // bench build: cap ELRS mode too
++            if (power > PWR_10mW)
++            {
++                power = PWR_10mW;
++            }
++        #endif
+         #if defined(Regulatory_Domain_EU_CE_2400)
+             if (power > PWR_100mW)
+             {
+diff --git a/src/python/lib_exclusions.py b/src/python/lib_exclusions.py
+index 87223578..b01ecaa3 100644
+--- a/src/python/lib_exclusions.py
++++ b/src/python/lib_exclusions.py
+@@ -47,6 +47,10 @@ if target_type:
+     mcu = env.BoardConfig().get("build.mcu", "").lower()
+     excluded_libraries = get_excluded_libraries(target_type, mcu)
+ 
++# Mesh mode is opt-in: other targets must not see its code or its dependencies.
++if "MESH" not in env["PIOENV"].upper().split("_"):
++    excluded_libraries += ("MESHMODE",)
++
+ if excluded_libraries:
+     config = env.GetProjectConfig()
+     ignored_libraries = config.get("env:" + env["PIOENV"], "lib_ignore", [])
+diff --git a/src/src/tx_main.cpp b/src/src/tx_main.cpp
+index e54a6894..c4d57540 100644
+--- a/src/src/tx_main.cpp
++++ b/src/src/tx_main.cpp
+@@ -111,6 +111,9 @@ TXOTAConnector otaConnector;
+ TXUSBConnector usbConnector;
+ CRSFParser crsfParser;
+ 
++#if defined(MESH_MODE)
++#include "MeshMode.h"
++#endif
+ device_affinity_t ui_devices[] = {
+   {&Handset_device, 1},
+   {&LED_device, 0},
+@@ -128,6 +131,9 @@ device_affinity_t ui_devices[] = {
+   {&Thermal_device, 0},
+   {&PDET_device, 0},
+ #endif
++#endif
++#if defined(MESH_MODE)
++  {&MeshMode_device, 0},
+ #endif
+   {&VTX_device, 0}
+ };
+@@ -1420,6 +1426,9 @@ void setup()
+ {
+   if (setupHardwareFromOptions())
+   {
++#if defined(MESH_MODE)
++    if (MeshMode::requested()) MeshMode::run();
++#endif
+     setupTarget();
+     // Register the devices with the framework
+     devicesRegister(ui_devices, ARRAY_SIZE(ui_devices));
+diff --git a/src/targets/esp32-tx.ini b/src/targets/esp32-tx.ini
+index f2d10768..3eea483f 100644
+--- a/src/targets/esp32-tx.ini
++++ b/src/targets/esp32-tx.ini
+@@ -5,8 +5,8 @@ lib_deps =
+ 	${env_common_esp32.lib_deps}
+ 	h2zero/NimBLE-Arduino @ 2.5.1
+ 	lemmingdev/ESP32-BLE-Gamepad @ 0.7.5
+-	olikraus/U8g2 @ 2.36.12
+-	moononournation/GFX Library for Arduino @ 1.6.0
++	https://github.com/olikraus/U8g2_Arduino.git#49dbd87b8a3e6224da19f86df4d864d27ac0e05a
++	https://github.com/moononournation/Arduino_GFX.git#e7f29f12b247015c0cf99f59a525e30cd1b1dab1
+ build_src_filter = ${common_env_data.build_src_filter} -<rx_*.cpp> -<rx-*/>
+ build_flags =
+ 	${env_common_esp32.build_flags}
+@@ -62,3 +62,28 @@ extends = env:Unified_ESP32_LR2021_TX_via_ETX
+ 
+ [env:Unified_ESP32_LR2021_TX_via_WIFI]
+ extends = env:Unified_ESP32_LR2021_TX_via_ETX
++
++# Optional: ELRS + MeshCore companion in one image, for LR1121 modules with a classic ESP32 (RadioMaster Nomad)
++[env:Unified_ESP32_LR1121_MESH_TX_via_UART]
++extends = env:Unified_ESP32_LR1121_TX_via_UART
++lib_deps =
++	${env_common_esp32tx.lib_deps}
++	jgromes/RadioLib @ 7.8.1
++	rweather/Crypto @ ^0.4.0
++	adafruit/RTClib @ ^2.1.3
++	electroniccats/CayenneLPP @ 1.6.1
++	densaugeo/base64 @ ~1.4.0
++build_flags =
++	${env:Unified_ESP32_LR1121_TX_via_ETX.build_flags}
++	-D MESH_MODE=1
++	-D RADIOLIB_STATIC_ONLY=1 -D RADIOLIB_GODMODE=1
++	-D RADIOLIB_EXCLUDE_CC1101=1 -D RADIOLIB_EXCLUDE_RF69=1 -D RADIOLIB_EXCLUDE_SX1231=1 -D RADIOLIB_EXCLUDE_SI443X=1 -D RADIOLIB_EXCLUDE_RFM2X=1 -D RADIOLIB_EXCLUDE_SX128X=1 -D RADIOLIB_EXCLUDE_SX127X=1 -D RADIOLIB_EXCLUDE_SX126X=1 -D RADIOLIB_EXCLUDE_STM32WLX=1 -D RADIOLIB_EXCLUDE_NRF24=1 -D RADIOLIB_EXCLUDE_LR2021=1 -D RADIOLIB_EXCLUDE_AFSK=1 -D RADIOLIB_EXCLUDE_AX25=1 -D RADIOLIB_EXCLUDE_HELLSCHREIBER=1 -D RADIOLIB_EXCLUDE_MORSE=1 -D RADIOLIB_EXCLUDE_APRS=1 -D RADIOLIB_EXCLUDE_BELL=1 -D RADIOLIB_EXCLUDE_RTTY=1 -D RADIOLIB_EXCLUDE_SSTV=1 -D RADIOLIB_EXCLUDE_FSK4=1 -D RADIOLIB_EXCLUDE_PAGER=1 -D RADIOLIB_EXCLUDE_LORAWAN=1
++
++# Bench testing only: capped at 10 mW in both modes, mesh log on USB serial at 460800 baud
++[env:Unified_ESP32_LR1121_MESH_TEST_TX_via_UART]
++extends = env:Unified_ESP32_LR1121_MESH_TX_via_UART
++build_flags =
++	${env:Unified_ESP32_LR1121_MESH_TX_via_UART.build_flags}
++	-D MESH_TEST=1
++	-D MESH_DEBUG=1
++	-D MESH_PACKET_LOGGING=1
+diff --git a/src/user_defines.txt b/src/user_defines.txt
+index 1919670b..954cfd77 100644
+--- a/src/user_defines.txt
++++ b/src/user_defines.txt
+@@ -19,7 +19,7 @@
+ # Domain is used to define correct frequency band for 900MHz hardware.
+ #-DRegulatory_Domain_AU_915
+ #-DRegulatory_Domain_EU_868
+-#-DRegulatory_Domain_IN_866
++-DRegulatory_Domain_IN_866
+ #-DRegulatory_Domain_AU_433
+ #-DRegulatory_Domain_EU_433
+ #-DRegulatory_Domain_US_433
