@@ -28,6 +28,7 @@ The log is on USB serial at 460800 baud.
 - [ ] GPIO26 (amplifier bias) is 0 V except while transmitting (`PA on` / `PA off` in the log)
 - [ ] Second LR1121 stays quiet. Its chip select is held high, but its antenna switch state is unknown.
 - [x] Phone pairs over Bluetooth with the MeshCore Android app (default PIN 123456; change it afterwards)
+- [x] A second phone can pair after the first disconnects (one phone at a time)
 - [ ] App shows 866.688 MHz, BW 62.5, SF8, CR5 before anything is sent
 - [ ] Messages are sent and received (needs a second MeshCore device)
 - [ ] Changing frequency in the app keeps the selected power (`power: asked ...` in the log)

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ExpressMesh</title>
+<meta name="description" content="ExpressLRS and MeshCore in one firmware image for the RadioMaster Nomad. Fly with the radio attached, message over a mesh without it.">
+<meta property="og:title" content="ExpressMesh"><meta property="og:description" content="Fly on ExpressLRS. Message on MeshCore. One module.">
+<meta property="og:image" content="https://50ur4v.github.io/ExpressMesh/assets/banner.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Saira+Semi+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#15171c;--orange:#ff5a1f;--blue:#1d5cf0;--line:#d9dce3}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand,.fig b{font-family:"Saira Semi Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,3.8vw,56px);font-weight:700}h2{font-size:clamp(30px,3.6vw,44px);font-weight:700}h3{font-size:26px;font-weight:700}
+p{margin:0;max-width:62ch}a{color:inherit}a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.in{width:min(1200px,100% - 40px);margin-inline:auto}.band{padding-block:clamp(48px,7vw,92px)}
+.hero{position:relative;background:#f2501a;min-height:56vw;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 100%}
+.hero .in{position:relative;width:min(1500px,100% - 80px)}
+nav{display:flex;align-items:center;gap:28px;padding-block:18px;font-weight:600}
+nav a{text-decoration:none;padding-block:10px}nav a:not(.brand):hover{text-decoration:underline;text-underline-offset:5px}
+.brand{display:flex;align-items:center;gap:12px;font-size:26px;font-weight:700;margin-right:auto}.brand img{width:40px}
+.say{display:grid;gap:20px;max-width:min(560px,36vw);padding-top:clamp(20px,4vh,48px)}.say p{font-size:19px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:13px 22px;border-radius:10px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none}.btn:hover{background:#000}.btn.alt{background:#fff;color:var(--ink)}.btn.alt:hover{background:#ffe9dd}
+.two{display:grid;grid-template-columns:1fr 1fr}
+.two>div{padding:clamp(40px,6vw,80px) max(20px,calc((100vw - 1200px)/2));display:grid;gap:16px;align-content:start}
+.two>div:first-child{background:var(--orange);padding-right:clamp(20px,4vw,64px)}.two>div:last-child{background:var(--blue);color:#fff;padding-left:clamp(20px,4vw,64px)}
+.two ul{margin:4px 0 0;padding:0;list-style:none;font-weight:600}.two li{padding:11px 0;border-top:1px solid rgb(0 0 0/.3)}.two>div:last-child li{border-color:rgb(255 255 255/.4)}
+.flow{display:grid;gap:28px}.scroll{overflow-x:auto}.scroll img{display:block;width:100%;min-width:680px}
+.dark{background:var(--ink);color:#fff}.dark p{color:#d5d8df}
+.figs{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:40px}.fig b{display:block;font-size:clamp(48px,6vw,76px);color:var(--orange);margin-bottom:10px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:start}.stack{display:grid;gap:18px}
+table{width:100%;border-collapse:collapse}td{padding:13px 0;border-top:1px solid var(--line);vertical-align:top}td:last-child{text-align:right;white-space:nowrap;font-weight:600;padding-left:16px}.no{color:#5b606c}
+ol{margin:0;padding:0;list-style:none;display:grid;gap:22px}ol h3{font-size:22px;margin-bottom:8px}
+pre{margin:0;background:var(--ink);color:#fff;border-radius:10px;padding:16px 18px;overflow-x:auto;font:14.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}
+.build{background:#eceef2}footer{border-top:1px solid var(--line);padding-block:36px 48px;font-size:15px;display:grid;gap:14px}footer p{max-width:90ch}footer nav{padding:0;flex-wrap:wrap;gap:8px 24px}
+@media(max-width:820px){.two,.cols{grid-template-columns:1fr}.two>div{padding-inline:20px!important}.figs{grid-template-columns:1fr;gap:26px}nav a.hide{display:none}.scroll img{min-width:0}}
+@media(max-width:1240px){.hero .in{width:calc(100% - 40px)}.say{max-width:560px}.hero{min-height:0;padding-bottom:min(78vw,520px);background:linear-gradient(#f2501a,#f76f30 70%)}.hero>img{top:auto;height:min(82vw,560px);object-position:86% 100%;-webkit-mask:linear-gradient(transparent,#000 22%);mask:linear-gradient(transparent,#000 22%)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="hero"><img src="assets/scene.svg" alt="A transmitter module on a field battery at an airfield, linked to a model plane overhead and to people nearby with phones">
+<div class="in"><nav><a class="brand" href="#"><img src="assets/logo.svg" alt="">ExpressMesh</a><a class="hide" href="#how">How it works</a><a class="hide" href="#tested">Tested</a><a class="hide" href="#build">Build</a><a href="https://github.com/50UR4V/ExpressMesh">GitHub</a></nav>
+<div class="say"><h1>Fly on ExpressLRS.<br>Message on MeshCore.</h1><p>One firmware image for the RadioMaster Nomad. On your radio it is your usual ELRS module. On its own battery it is a mesh node for your phone, with no mobile coverage needed.<a href="#note" aria-label="Footnote 1"><sup>1</sup></a></p><div class="cta"><a class="btn" href="#build">Build it</a><a class="btn alt" href="https://github.com/50UR4V/ExpressMesh">View on GitHub</a></div></div></div></header>
+<main>
+<section class="two" aria-label="The two modes"><div><h2>On the radio, it flies</h2><p>Standard ExpressLRS 3.6.4, with the same Lua script, binding and power levels.</p><ul><li>Links with 3.x receivers</li><li>2.4 GHz, Gemini and X-Band</li><li>Standard power levels, up to 1 W</li></ul></div>
+<div><h2>Off the radio, it talks</h2><p>A MeshCore companion node. Pair your phone over Bluetooth and use the MeshCore app.</p><ul><li>866.688 MHz by default, for India's 865-868 MHz band</li><li>Limited to 25 mW</li><li>Up to 200 contacts and 16 channels</li></ul></div></section>
+<section class="band" id="how"><div class="in flow"><h2>It decides when you power it on</h2><p>ExpressLRS always starts first, even after a crash or brownout. Mesh mode only starts when no radio is heard for 10 seconds, and the two never run together.</p><div class="scroll"><picture><source media="(max-width:600px)" srcset="assets/modes-tall.svg"><img src="assets/modes.svg" alt="Power on, ExpressLRS starts and listens for 10 seconds. Radio attached: stays in ExpressLRS. No radio: restarts as a MeshCore node."></picture></div></div></section>
+<section class="band dark"><div class="in"><h2>Built to stay out of the way of flying</h2><div class="figs"><div class="fig"><b>0</b><p>lines added to the ExpressLRS main loop, timer callback or radio interrupts</p></div><div class="fig"><b>952</b><p>bytes of extra static memory while ExpressLRS is running</p></div><div class="fig"><b>93.9%</b><p>of the app slot used, with the partition table unchanged and both update slots kept</p></div></div></div></section>
+<section class="band" id="tested"><div class="in cols"><div class="stack"><h2>Tested on real hardware</h2><p>Every result comes from a Nomad on the bench. The checklist is public and lists what is still open.</p><p><a href="https://github.com/50UR4V/ExpressMesh/blob/main/docs/BENCH-TEST.md">See the full checklist</a></p></div>
+<table><tr><td>2.4 GHz link to a 3.x receiver<td>Works<tr><td>Gemini and X-Band links<td>Work<tr><td>Failsafe<td>Works<tr><td>Phone pairing over Bluetooth<td>Works<tr><td>Switching modes, settings kept<td>Works<tr><td>Reflashing, binding kept<td>Works<tr><td>Messages between two nodes<td class="no">Not tested yet<tr><td>Full power and range<td class="no">Not tested yet</table></div></section>
+<section class="band build" id="build"><div class="in cols"><div class="stack"><h2>Build it yourself</h2><p>You need a RadioMaster Nomad, a Mac or Linux computer with git and Python 3, and about 2 GB of free space.</p><p>Fit an antenna or dummy load to every port before powering the module, and set your regulatory domain before building. The default is FCC915.</p><div class="cta"><a class="btn" href="https://github.com/50UR4V/ExpressMesh#build">Read the full guide</a></div></div>
+<ol><li><h3>Get the code and tools</h3><pre>git clone https://github.com/50UR4V/ExpressMesh.git
+cd ExpressMesh
+scripts/setup.sh</pre><li><h3>Build the 10 mW test image</h3><pre>scripts/build.sh test</pre><li><h3>Back up your module</h3><pre>scripts/backup.sh &lt;port&gt;</pre><li><h3>Flash it</h3><p>Follow the <a href="https://github.com/50UR4V/ExpressMesh#flash">flashing steps</a>, which also show how to keep your binding.</p></ol></div></section>
+</main>
+<footer class="in"><nav><a href="https://github.com/50UR4V/ExpressMesh">Source</a><a href="https://github.com/50UR4V/ExpressMesh/blob/main/docs/ARCHITECTURE.md">Architecture</a><a href="https://github.com/50UR4V/ExpressMesh/blob/main/docs/DEVELOPMENT.md">Development</a><a href="https://github.com/50UR4V/ExpressMesh/issues">Issues</a></nav>
+<p id="note"><sup>1</sup> ExpressMesh is a prototype, bench-tested on one module. Full power and range have not been tested yet, so do your own failsafe and ground range checks before flying. You are responsible for using a frequency, power and duty cycle that are legal where you are. FCC915 is outside India's 865-868 MHz licence-free band.</p>
+<p>GPL-3.0, with no warranty. Built on <a href="https://github.com/ExpressLRS/ExpressLRS">ExpressLRS</a> and <a href="https://github.com/meshcore-dev/MeshCore">MeshCore</a>. An independent project, not affiliated with or endorsed by ExpressLRS, MeshCore or RadioMaster.</p></footer>
+</body></html>

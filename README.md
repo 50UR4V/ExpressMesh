@@ -1,37 +1,39 @@
+<p align="center"><img src="docs/assets/banner.png" alt="ExpressMesh: fly on ExpressLRS, message on MeshCore, with one module" width="100%"></p>
+
+<p align="center">
+  <img alt="Based on ExpressLRS 3.6.4" src="https://img.shields.io/badge/ExpressLRS-3.6.4-ff5a1f">
+  <img alt="MeshCore companion 1.19.0" src="https://img.shields.io/badge/MeshCore-1.19.0-1d5cf0">
+  <img alt="Hardware: RadioMaster Nomad" src="https://img.shields.io/badge/hardware-RadioMaster%20Nomad-15171c">
+  <a href="LICENSE"><img alt="Licence: GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-5b606c"></a>
+</p>
+
+<p align="center"><a href="#build">Build</a> · <a href="#flash">Flash</a> · <a href="#use-mesh-mode">Use mesh mode</a> · <a href="docs/ARCHITECTURE.md">Architecture</a> · <a href="#contributing">Contribute</a></p>
+
 # ExpressMesh
 
 **ExpressLRS and MeshCore in one firmware image for the RadioMaster Nomad.**
 
 Attach the Nomad to your radio and it is a normal ExpressLRS transmitter module. Power it on its own and it becomes a
 [MeshCore](https://github.com/meshcore-dev/MeshCore) node that you use from your phone over Bluetooth, so a group at an
-airfield can message each other without mobile coverage.
-
-> [!WARNING]
-> **This is a prototype. Do not fly with it.** It has only been tested on one module, on the bench.
-> Full power and range have not been tested.
->
-> Never power the module without an antenna or dummy load on **every** port.
+airfield can message each other without mobile coverage.[^1]
 
 ## How it works
 
-| At power-on | What the module does |
-|---|---|
-| Radio attached | Starts ExpressLRS and stays in it |
-| No radio attached | Starts ExpressLRS, hears no radio for 10 seconds, then restarts into mesh mode |
+<p align="center"><img src="docs/assets/modes.svg" alt="At power-on ExpressLRS starts first. With a radio attached it stays in ExpressLRS. If no radio is heard for 10 seconds, it restarts as a MeshCore node." width="100%"></p>
 
-ExpressLRS always starts first, including after a crash or brownout. The two modes never run at the same time, and
-nothing is added to the ExpressLRS main loop, timer or radio interrupts.
+- **Flying comes first.** ExpressLRS starts at every power-on, including after a crash or brownout.
+- **One mode at a time.** The two never run together, and mesh mode does not talk to ELRS receivers.
+- **The flight code is left alone.** Nothing is added to the ExpressLRS main loop, timer or radio interrupts.
+- **Your setup stays put.** Settings, binding and mesh identity are kept when you switch modes.
 
 To leave mesh mode, power-cycle the module with the radio attached. Attaching a running radio, or holding button 1 for
 3 seconds, is also meant to work but has not been tested yet.
-
-Mesh mode does not talk to ELRS receivers. More detail is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Status
 
 | Feature | State |
 |---|---|
-| Bluetooth pairing with the MeshCore Android app | Works |
+| Bluetooth pairing with the MeshCore Android app, one phone at a time | Works |
 | 2.4 GHz ELRS link to a 3.x receiver | Works on the bench at 10 mW |
 | Switching modes at power-on, with ELRS settings kept | Works |
 | Settings, binding and mesh identity kept after a reflash | Works, using `copy_binding.py` |
@@ -79,7 +81,7 @@ scripts/build.sh test
 
 ## Flash
 
-Connect the module by USB with antennas fitted, and replace `<port>` with its serial port, for example
+**Fit an antenna or dummy load to every port before you power the module.** Then connect it by USB, and replace `<port>` with its serial port, for example
 `/dev/cu.usbserial-0001`. Build first, because that also downloads the flashing tool.
 
 1. **Back up the whole module.** This only reads from it.
@@ -149,6 +151,7 @@ default settings have not been confirmed, including for India.
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Design, memory use and known gaps |
 | [`docs/BENCH-TEST.md`](docs/BENCH-TEST.md) | Test checklist and results |
 | [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) | Editing workflow and pinned versions |
+| [`docs/index.html`](docs/index.html) | Project landing page. Artwork is in `docs/assets/` |
 
 `ExpressLRS/`, `firmware/` and `backups/` are created locally and are not committed.
 
@@ -170,3 +173,6 @@ ExpressMesh is licensed under [GPL-3.0](LICENSE), following ExpressLRS. It comes
 - [Ed25519 by Orson Peters](https://github.com/orlp/ed25519), [zlib](meshmode/core/LICENSE-ed25519.txt)
 
 This is an independent project. It is not affiliated with or endorsed by ExpressLRS, MeshCore or RadioMaster.
+
+[^1]: ExpressMesh is a prototype, bench-tested on one module. Full power and range have not been tested yet, so do your own
+    failsafe and ground range checks before flying. Never power the module without an antenna or dummy load on every port.
