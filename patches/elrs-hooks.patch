@@ -1,11 +1,11 @@
 diff --git a/src/lib/POWERMGNT/POWERMGNT.h b/src/lib/POWERMGNT/POWERMGNT.h
-index 159a922a..982d1385 100644
+index a6d3afc6..e3fdf3eb 100644
 --- a/src/lib/POWERMGNT/POWERMGNT.h
 +++ b/src/lib/POWERMGNT/POWERMGNT.h
-@@ -89,6 +89,12 @@ public:
-     static PowerLevels_e getMaxPower() {
-         PowerLevels_e power;
-         power = MaxPower;
+@@ -110,6 +110,12 @@ public:
+         #else
+             power = firmwareOptions.unlock_higher_power ? MaxPower : HighPower;
+         #endif
 +        #if defined(MESH_TEST) // bench build: cap ELRS mode too
 +            if (power > PWR_10mW)
 +            {
@@ -15,46 +15,31 @@ index 159a922a..982d1385 100644
          #if defined(Regulatory_Domain_EU_CE_2400)
              if (power > PWR_100mW)
              {
-diff --git a/src/python/lib_exclusions.py b/src/python/lib_exclusions.py
-index 87223578..b01ecaa3 100644
---- a/src/python/lib_exclusions.py
-+++ b/src/python/lib_exclusions.py
-@@ -47,6 +47,10 @@ if target_type:
-     mcu = env.BoardConfig().get("build.mcu", "").lower()
-     excluded_libraries = get_excluded_libraries(target_type, mcu)
- 
-+# Mesh mode is opt-in: other targets must not see its code or its dependencies.
-+if "MESH" not in env["PIOENV"].upper().split("_"):
-+    excluded_libraries += ("MESHMODE",)
-+
- if excluded_libraries:
-     config = env.GetProjectConfig()
-     ignored_libraries = config.get("env:" + env["PIOENV"], "lib_ignore", [])
 diff --git a/src/src/tx_main.cpp b/src/src/tx_main.cpp
-index e54a6894..c4d57540 100644
+index fc95a716..6182de63 100644
 --- a/src/src/tx_main.cpp
 +++ b/src/src/tx_main.cpp
-@@ -111,6 +111,9 @@ TXOTAConnector otaConnector;
- TXUSBConnector usbConnector;
- CRSFParser crsfParser;
+@@ -96,6 +96,9 @@ StubbornReceiver TelemetryReceiver;
+ StubbornSender MspSender;
+ uint8_t CRSFinBuffer[CRSF_MAX_PACKET_LEN+1];
  
 +#if defined(MESH_MODE)
 +#include "MeshMode.h"
 +#endif
  device_affinity_t ui_devices[] = {
    {&Handset_device, 1},
-   {&LED_device, 0},
-@@ -128,6 +131,9 @@ device_affinity_t ui_devices[] = {
-   {&Thermal_device, 0},
-   {&PDET_device, 0},
+ #ifdef HAS_LED
+@@ -132,6 +135,9 @@ device_affinity_t ui_devices[] = {
  #endif
+ #if defined(GPIO_PIN_PA_PDET)
+   {&PDET_device, 0},
 +#endif
 +#if defined(MESH_MODE)
 +  {&MeshMode_device, 0},
  #endif
    {&VTX_device, 0}
  };
-@@ -1420,6 +1426,9 @@ void setup()
+@@ -1411,6 +1417,9 @@ void setup()
  {
    if (setupHardwareFromOptions())
    {
@@ -64,31 +49,73 @@ index e54a6894..c4d57540 100644
      setupTarget();
      // Register the devices with the framework
      devicesRegister(ui_devices, ARRAY_SIZE(ui_devices));
-diff --git a/src/targets/esp32-tx.ini b/src/targets/esp32-tx.ini
-index f2d10768..3eea483f 100644
---- a/src/targets/esp32-tx.ini
-+++ b/src/targets/esp32-tx.ini
-@@ -5,8 +5,8 @@ lib_deps =
- 	${env_common_esp32.lib_deps}
- 	h2zero/NimBLE-Arduino @ 2.5.1
- 	lemmingdev/ESP32-BLE-Gamepad @ 0.7.5
--	olikraus/U8g2 @ 2.36.12
--	moononournation/GFX Library for Arduino @ 1.6.0
-+	https://github.com/olikraus/U8g2_Arduino.git#49dbd87b8a3e6224da19f86df4d864d27ac0e05a
-+	https://github.com/moononournation/Arduino_GFX.git#e7f29f12b247015c0cf99f59a525e30cd1b1dab1
- build_src_filter = ${common_env_data.build_src_filter} -<rx_*.cpp> -<rx-*/>
- build_flags =
- 	${env_common_esp32.build_flags}
-@@ -62,3 +62,28 @@ extends = env:Unified_ESP32_LR2021_TX_via_ETX
+diff --git a/src/targets/common.ini b/src/targets/common.ini
+index f6091c2b..2c905a89 100644
+--- a/src/targets/common.ini
++++ b/src/targets/common.ini
+@@ -22,18 +22,21 @@ mavlink_lib_dep = https://github.com/mavlink/c_library_v2.git#e54a8d2e8cf7985e68
+ [radio_900]
+ build_flags = -DRADIO_SX127X=1
+ lib_ignore =
++	MESHMODE
+ 	LR1121Driver
+ 	SX1280Driver
  
- [env:Unified_ESP32_LR2021_TX_via_WIFI]
- extends = env:Unified_ESP32_LR2021_TX_via_ETX
+ [radio_LR1121]
+ build_flags = -DRADIO_LR1121=1
+ lib_ignore =
++	MESHMODE
+ 	SX127xDriver
+ 	SX1280Driver
+ 
+ [radio_2400]
+ build_flags = -DRADIO_SX128X=1
+ lib_ignore =
++	MESHMODE
+ 	SX127xDriver
+ 	LR1121Driver
+ 
+@@ -66,10 +69,10 @@ lib_deps =
+ 	${common_env_data.mavlink_lib_dep}
+ oled_lib_deps =
+ 	${env_common_esp32.lib_deps}
+-	olikraus/U8g2 @ 2.34.4
++	https://github.com/olikraus/U8g2_Arduino.git#86d12b79951e5198190027e7b4c40ba56f9f8dd2
+ tft_lib_deps =
+ 	${env_common_esp32.lib_deps}
+-	moononournation/GFX Library for Arduino @ 1.2.8
++	https://github.com/moononournation/Arduino_GFX.git#e8eb32e98b805cee5901e26e396df28511050758
+ 
+ [env_common_esp32s3tx]
+ platform = espressif32@6.4.0
+@@ -182,5 +185,5 @@ lib_deps =
+ 	${common_env_data.mavlink_lib_dep}
+ oled_lib_deps =
+ 	${env_common_stm32.lib_deps}
+-	olikraus/U8g2 @ 2.34.4
++	https://github.com/olikraus/U8g2_Arduino.git#86d12b79951e5198190027e7b4c40ba56f9f8dd2
+ monitor_speed = 420000
+diff --git a/src/targets/unified.ini b/src/targets/unified.ini
+index 41910147..77e7974c 100644
+--- a/src/targets/unified.ini
++++ b/src/targets/unified.ini
+@@ -85,6 +85,39 @@ extends = env:Unified_ESP32_LR1121_TX_via_ETX
+ [env:Unified_ESP32_LR1121_TX_via_WIFI]
+ extends = env:Unified_ESP32_LR1121_TX_via_ETX
+ 
++# RadioMaster Nomad with its pin layout embedded, standard ELRS
++[env:Unified_ESP32_LR1121_NOMAD_TX_via_UART]
++extends = env:Unified_ESP32_LR1121_TX_via_ETX
++board_config = radiomaster.tx_dual.nomad
 +
-+# Optional: ELRS + MeshCore companion in one image, for LR1121 modules with a classic ESP32 (RadioMaster Nomad)
++# Optional: ELRS + MeshCore companion in one image, for the RadioMaster Nomad
 +[env:Unified_ESP32_LR1121_MESH_TX_via_UART]
-+extends = env:Unified_ESP32_LR1121_TX_via_UART
++extends = env:Unified_ESP32_LR1121_NOMAD_TX_via_UART
++lib_ignore =
++	SX127xDriver
++	SX1280Driver
 +lib_deps =
-+	${env_common_esp32tx.lib_deps}
++	${env:Unified_ESP32_LR1121_TX_via_ETX.lib_deps}
 +	jgromes/RadioLib @ 7.8.1
 +	rweather/Crypto @ ^0.4.0
 +	adafruit/RTClib @ ^2.1.3
@@ -108,8 +135,12 @@ index f2d10768..3eea483f 100644
 +	-D MESH_TEST=1
 +	-D MESH_DEBUG=1
 +	-D MESH_PACKET_LOGGING=1
++
+ [env:Unified_ESP8285_2400_TX_via_UART]
+ extends = env_common_esp82xx, radio_2400
+ board_build.f_cpu = 80000000L
 diff --git a/src/user_defines.txt b/src/user_defines.txt
-index 1919670b..954cfd77 100644
+index bf545bc4..e3495170 100644
 --- a/src/user_defines.txt
 +++ b/src/user_defines.txt
 @@ -19,7 +19,7 @@

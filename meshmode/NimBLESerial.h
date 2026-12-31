@@ -6,12 +6,12 @@ class NimBLESerial : public BaseSerialInterface, NimBLEServerCallbacks, NimBLECh
   struct Frame { uint8_t len; uint8_t buf[MAX_FRAME_SIZE]; };
   QueueHandle_t rx, tx; NimBLECharacteristic *txc = nullptr;
   volatile bool authed = false, on = false; uint32_t pin = 0, last = 0;
-  uint32_t onPassKeyDisplay() override { return pin; }
-  void onAuthenticationComplete(NimBLEConnInfo &i) override {
-    authed = i.isEncrypted() && i.isAuthenticated();
-    if (!authed) NimBLEDevice::getServer()->disconnect(i.getConnHandle()); }
-  void onDisconnect(NimBLEServer *s, NimBLEConnInfo &, int) override { authed = false; xQueueReset(tx); if (on) NimBLEDevice::startAdvertising(); }
-  void onWrite(NimBLECharacteristic *c, NimBLEConnInfo &) override {
+  uint32_t onPassKeyRequest() override { return pin; } // asked when the PIN is the default 123456
+  void onAuthenticationComplete(ble_gap_conn_desc *d) override {
+    authed = d->sec_state.encrypted && d->sec_state.authenticated;
+    if (!authed) NimBLEDevice::getServer()->disconnect(d->conn_handle); }
+  void onDisconnect(NimBLEServer *) override { authed = false; xQueueReset(tx); if (on) NimBLEDevice::startAdvertising(); }
+  void onWrite(NimBLECharacteristic *c) override {
     NimBLEAttValue v = c->getValue(); if (v.size() > MAX_FRAME_SIZE) return;
     Frame f; f.len = v.size(); memcpy(f.buf, v.data(), f.len); xQueueSend(rx, &f, 0); }
 public:
@@ -20,12 +20,12 @@ public:
     NimBLEDevice::init(name); NimBLEDevice::setMTU(MAX_FRAME_SIZE + 3);
     NimBLEDevice::setSecurityAuth(true, true, true); NimBLEDevice::setSecurityPasskey(p);
     NimBLEDevice::setSecurityIOCap(BLE_HS_IO_DISPLAY_ONLY);
-    auto s = NimBLEDevice::createServer(); s->setCallbacks(this, false);
+    auto s = NimBLEDevice::createServer(); s->setCallbacks(this, false); s->advertiseOnDisconnect(false);
     auto svc = s->createService("6E400001-B5A3-F393-E0A9-E50E24DCCA9E");
     txc = svc->createCharacteristic("6E400003-B5A3-F393-E0A9-E50E24DCCA9E", NIMBLE_PROPERTY::READ | NIMBLE_PROPERTY::READ_ENC | NIMBLE_PROPERTY::READ_AUTHEN | NIMBLE_PROPERTY::NOTIFY);
     auto r = svc->createCharacteristic("6E400002-B5A3-F393-E0A9-E50E24DCCA9E", NIMBLE_PROPERTY::WRITE | NIMBLE_PROPERTY::WRITE_ENC | NIMBLE_PROPERTY::WRITE_AUTHEN);
     r->setCallbacks(this); svc->start();
-    auto a = NimBLEDevice::getAdvertising(); a->addServiceUUID(svc->getUUID()); a->enableScanResponse(true); a->setName(name); }
+    auto a = NimBLEDevice::getAdvertising(); a->addServiceUUID(svc->getUUID()); a->setScanResponse(true); a->setName(name); }
   void enable() override { on = true; NimBLEDevice::startAdvertising(); }
   void disable() override { on = false; NimBLEDevice::stopAdvertising(); }
   bool isEnabled() const override { return on; }

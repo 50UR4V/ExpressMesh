@@ -5,9 +5,11 @@ One firmware image for the RadioMaster Nomad (ESP32 + two LR1121) that is either
 - **a normal ExpressLRS transmitter module** when a radio is attached, or
 - **a MeshCore Bluetooth companion** when it is powered on its own, used from the MeshCore phone app.
 
+Based on **ExpressLRS 3.6.4**, so it links with receivers on 3.x (not 4.x).
+
 It is meant for a group coordinating at an airfield. Mesh mode does not talk to ELRS receivers.
 
-> **Prototype. It has never run on a real Nomad.** Do not fly with it until ELRS mode has been bench- and range-tested.
+> **Prototype. It boots into mesh mode on a real Nomad; Bluetooth, radio links and ELRS mode are untested.** Do not fly with it until ELRS mode has been bench- and range-tested.
 > Never power the module without an antenna or dummy load on every port.
 
 ## Build
@@ -26,6 +28,9 @@ scripts/build.sh test
 | `scripts/build.sh standard` | Plain ELRS, no mesh code, for comparison |
 
 Images are written to `firmware/`, which is not committed.
+
+`scripts/backup.sh <port>` saves and verifies the module's whole flash. `scripts/copy_binding.py <backup> <image>` then makes a
+`*-bound.bin` that keeps the module's binding ID, so receivers need no rebinding.
 
 ## Layout
 

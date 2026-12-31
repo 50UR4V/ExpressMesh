@@ -3,7 +3,7 @@
 One optional firmware image: normal ELRS when a handset is attached, a MeshCore Bluetooth
 companion radio when it is not. Target: RadioMaster Nomad (ESP32 + LR1121).
 
-**Status: compiles and passes emulator tests. Never run on a real Nomad. See "Before first power-on".**
+**Status: based on ELRS 3.6.4. Boots into mesh mode on a real Nomad; the rest is untested. See "Before first power-on".**
 
 ## Boot flow
 
@@ -11,7 +11,7 @@ companion radio when it is not. Target: RadioMaster Nomad (ESP32 + LR1121).
 2. If ELRS hears no handset on the CRSF pin (GPIO4) within 10 s (`MESH_AUTO_MS`), it sets a flag in RTC memory and restarts.
 3. `setup()` sees the flag, clears it, and calls `MeshMode::run()`, which never returns.
 4. Mesh mode returns to ELRS when it sees CRSF traffic on GPIO4, or when button 1 is held for 3 s.
-   After the button, ELRS stays put, so its normal WiFi update page appears at 60 s.
+   After the button, ELRS stays put, so its normal WiFi update page appears at the module's WiFi interval (60 s by default).
 
 Once a handset has been heard, mesh mode cannot start until the next restart.
 
@@ -20,20 +20,21 @@ Once a handset has been heard, mesh mode cannot start until the next restart.
 - The mode is chosen before any ELRS radio, timer or device starts. The two never run together.
 - Nothing is added to `loop()`, the timer callback, or the radio interrupts.
 - The only addition while ELRS runs is one timer check, once, on the secondary core.
-- Large mesh objects are allocated only in mesh mode. Extra static RAM in ELRS mode: 960 bytes.
-- Without `MESH_MODE` the library is excluded and the standard firmware size is unchanged.
+- Large mesh objects are allocated only in mesh mode. Extra static RAM in ELRS mode: 952 bytes.
+- Without `MESH_MODE` the library is excluded and every compiled function matches unmodified 3.6.4.
 
 ## Rule 2: memory and reflashing
 
 | Build | Bytes | Slot 1,966,080 |
 |---|---|---|
-| ELRS LR1121 TX | 1,705,744 | 86.8% |
-| ELRS + mesh | 1,899,600 | 96.6% |
-| ELRS + mesh, 10 mW test build | 1,907,824 | 97.0% |
+| ELRS LR1121 TX | 1,651,184 | 84.0% |
+| ELRS + mesh | 1,845,952 | 93.9% |
+| ELRS + mesh, 10 mW test build | 1,853,984 | 94.3% |
 
 - Partition table unchanged, so both ELRS update slots still work and WiFi updates stay possible.
 - MeshCore's Bluedroid interface is replaced by one on NimBLE, which ELRS already includes.
-- Mesh identity, contacts and channels live in the ELRS LittleFS partition, which app updates do not touch.
+- Mesh identity, contacts and channels live in the ELRS 3.x SPIFFS partition, which app updates do not touch.
+  ELRS 4.x uses LittleFS there instead: moving between 3.x and 4.x erases saved ELRS settings and mesh data.
   A full chip erase does remove them.
 - MeshCore's factory reset is changed to delete only mesh files, not ELRS settings.
 - An official ELRS build replaces this image and removes mesh mode until a mesh build is flashed again.
@@ -47,7 +48,7 @@ module's own hardware layout. The amplifier bias is applied only while transmitt
 ## Bench test build
 
 `Unified_ESP32_LR1121_MESH_TEST_TX_via_UART` caps both ELRS and mesh at the 10 mW step and logs mesh mode on USB serial
-(GPIO1/3, 460800 baud). `scripts/build.sh` embeds the Nomad pin layout.
+(GPIO1/3, 460800 baud). `board_config` in the build target embeds the Nomad pin layout.
 
 ## Before first power-on
 
@@ -59,5 +60,5 @@ Work through [BENCH-TEST.md](BENCH-TEST.md).
   every radio in the group must be set to match. The app can still select any other frequency.
 - One status LED only: blinking blue = waiting for the app, green = app connected.
 - Limited to 200 contacts and 16 channels to fit RAM and the 128 KB storage area.
-- About 66 KB of flash is left. Dropping the unused screen drivers from a Nomad-only build would free more.
-- Sources: ExpressLRS master (4d7e86), MeshCore companion v1.19.0, copied into `meshmode/core/`.
+- About 117 KB of flash is left. Dropping the unused screen drivers from a Nomad-only build would free more.
+- Sources: ExpressLRS 3.6.4 (b61c9e), MeshCore companion v1.19.0, copied into `meshmode/core/`.

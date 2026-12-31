@@ -1,21 +1,30 @@
 # Bench test
 
-Use the 10 mW test build. Record results here as they are done; nothing below has been checked yet.
+Use the 10 mW test build. Record results here as they are done.
+First run on the 3.6.4 base: 2026-12-31, USB power, no radio attached, two boots.
 
 ## Before flashing
 
-- [ ] Antenna or dummy load on **every** port
-- [ ] Full flash backup saved and verified (it holds the original firmware, settings and any mesh identity)
-- [ ] Test image built with `scripts/build.sh test`
+- [x] Antenna or dummy load on **every** port
+- [x] Full flash backup saved and verified with `scripts/backup.sh <port>` (it holds the original firmware, settings and any mesh identity).
+      The original was ELRS 3.6.4. Backups can hold WiFi passwords and binding data, so they stay out of git.
+      They do not cover the LR1121 or backpack chips' own firmware.
+- [x] Test image built with `scripts/build.sh test`
+
+If a 4.x build has run on the module, restore the original backup first: 4.x erases the settings 3.x had saved.
+
+Flash the app only (use the `-bound.bin` from `scripts/copy_binding.py` to keep the binding): `esptool.py --chip esp32 --port <port> write_flash 0x10000 firmware/nomad-mesh-10mW-test.bin`
+
+Restore the original (done and verified on 2026-12-31): `esptool.py --chip esp32 --port <port> write_flash --flash_mode keep --flash_freq keep --flash_size keep 0 backups/<date>/flash.bin`
 
 ## Mesh mode
 
 Power by XT30 with no radio attached. ELRS starts first, then the module restarts into mesh mode after 10 s.
 The log is on USB serial at 460800 baud.
 
-- [ ] Log shows `Mesh mode, 10 mW TEST BUILD`
-- [ ] LR1121 starts: `LR1121 begin, device type ...: 0`. If not, the module restarts and tries again.
-      ELRS's own chip firmware reports type 0xF3, and RadioLib is untested with it.
+- [x] Log shows `Mesh mode, 10 mW TEST BUILD` (about 14 s after reset)
+- [x] LR1121 starts: `LR1121 begin, device type ...: 0`. If not, the module restarts and tries again.
+      ELRS's own chip firmware reports type 0xF3. Result: 0xF3, status 0.
 - [ ] GPIO26 (amplifier bias) is 0 V except while transmitting (`PA on` / `PA off` in the log)
 - [ ] Second LR1121 stays quiet. Its chip select is held high, but its antenna switch state is unknown.
 - [ ] Phone pairs over Bluetooth (default PIN 123456; change it afterwards)
@@ -27,10 +36,12 @@ The log is on USB serial at 460800 baud.
 
 - [ ] Attaching a handset (CRSF on GPIO4) returns to ELRS
 - [ ] Holding button 1 for 3 s returns to ELRS and it stays there
+- [x] Saved ELRS settings survive mesh mode, and the mesh identity survives a restart
 - [ ] Mesh identity and contacts survive a reflash
 
 ## Before any flight, on the full-power build
 
+- [ ] Regulatory domain matches the receivers. The build uses IN866; a receiver built for another sub-GHz domain will not link in 900 MHz modes
 - [ ] ELRS bench test: binding, all packet rates used, telemetry, failsafe
 - [ ] ELRS range test against the standard build
 

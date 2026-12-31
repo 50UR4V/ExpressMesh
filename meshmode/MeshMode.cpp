@@ -57,7 +57,7 @@ static int autoEvent() { return DURATION_IGNORE; }
 static int autoTimeout() {
   if (!webserverPreventAutoStart && connectionState == noCrossfire) MeshMode::reboot();
   return DURATION_NEVER; }
-device_t MeshMode_device = {.initialize = nullptr, .start = autoStart, .event = autoEvent, .timeout = autoTimeout, .subscribe = EVENT_NONE};
+device_t MeshMode_device = {.initialize = nullptr, .start = autoStart, .event = autoEvent, .timeout = autoTimeout};
 
 // Counts edges on the CRSF pin in hardware; a talking handset sends us back to ELRS.
 static void crsfWatchBegin(int pin) {
@@ -98,7 +98,7 @@ void MeshMode::run() {
   if (st != RADIOLIB_ERR_NONE) die();
   radio->setCRC(2); radio->explicitHeader(); radio->setRfSwitchTable(dio, tab);
   auto rng = new StdRNG(); rng->begin(radio_driver.getRngSeed());
-  auto store = new DataStore(LittleFS, rtc_clock); store->begin();
+  auto store = new DataStore(SPIFFS, rtc_clock); store->begin();
   auto m = new MyMesh(radio_driver, *rng, rtc_clock, *new SimpleMeshTables(), *store);
   m->begin();
   const uint32_t pin = m->getNodePrefs()->ble_pin ? m->getNodePrefs()->ble_pin : 123456; m->setBLEPin(pin);

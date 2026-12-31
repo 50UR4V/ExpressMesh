@@ -1,5 +1,6 @@
 /ExpressLRS/
 /firmware/
+/backups/
 /.venv/
 *.log
 .DS_Store

@@ -16,12 +16,13 @@
 
 | Part | Version |
 |---|---|
-| ExpressLRS | `4d7e86cbf0b5f872937e81d8bad69171263b1b16` |
+| ExpressLRS | 3.6.4, `b61c9e24305b2f80046a5e0b3c4edf56c4f059a3` |
 | MeshCore | `0ec908371c9e3e6c9244edff323990cfcf794a88` (companion v1.19.0) |
 | RadioLib | 7.8.1 |
 | PlatformIO | 6.2.0 |
 
-U8g2 2.36.12 and Arduino_GFX 1.6.0 are pinned by GitHub commit because the PlatformIO registry dropped them.
+U8g2 2.34.4 and Arduino_GFX 1.2.8 are pinned by GitHub commit because the PlatformIO registry dropped them.
+NimBLE is 1.4.1, the version ELRS 3.6.4 uses; its callback signatures differ from 2.x.
 
 ## Local changes to vendored MeshCore
 
@@ -38,10 +39,10 @@ U8g2 2.36.12 and Arduino_GFX 1.6.0 are pinned by GitHub commit because the Platf
 | Check | State |
 |---|---|
 | Standard, mesh and test targets build (macOS) | Done |
-| Standard firmware code identical with and without the patch | Done |
-| ELRS hot-path functions identical in the mesh build | Done |
-| Mode switch, crash fallback, identity kept (QEMU, radio stubbed) | Done on the original patch, not repeated since |
-| Real hardware | Not started, see `BENCH-TEST.md` |
+| Standard firmware code identical with and without the patch | Done on 3.6.4, all functions |
+| ELRS hot-path functions identical in the mesh build | Done on 3.6.4 (`setup()` differs, as intended) |
+| Mode switch, crash fallback, identity kept (QEMU, radio stubbed) | Done on the original 4.x patch, not repeated since |
+| Real hardware | Boots into mesh mode and the radio chip starts; the rest is open, see `BENCH-TEST.md` |
 
 ## References
 

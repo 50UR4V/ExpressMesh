@@ -2,7 +2,7 @@
 # Fetch ExpressLRS at the pinned commit, add the mesh hooks, link meshmode/ in, and install the build tools.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-ELRS_COMMIT=4d7e86cbf0b5f872937e81d8bad69171263b1b16
+ELRS_COMMIT=b61c9e24305b2f80046a5e0b3c4edf56c4f059a3 # release 3.6.4
 
 if [ ! -d ExpressLRS ]; then
   git init -q ExpressLRS
