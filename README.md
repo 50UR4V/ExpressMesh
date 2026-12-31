@@ -9,7 +9,7 @@ Based on **ExpressLRS 3.6.4**, so it links with receivers on 3.x (not 4.x).
 
 It is meant for a group coordinating at an airfield. Mesh mode does not talk to ELRS receivers.
 
-> **Prototype. It boots into mesh mode on a real Nomad; Bluetooth, radio links and ELRS mode are untested.** Do not fly with it until ELRS mode has been bench- and range-tested.
+> **Prototype. On a real Nomad, Bluetooth pairing, a 2.4 GHz ELRS link and switching between modes work on the bench at 10 mW. Mesh messaging, 900 MHz ELRS, full power and range are untested.** Do not fly with it until ELRS mode has been bench- and range-tested.
 > Never power the module without an antenna or dummy load on every port.
 
 ## Build

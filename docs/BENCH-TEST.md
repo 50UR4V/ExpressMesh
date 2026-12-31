@@ -27,17 +27,23 @@ The log is on USB serial at 460800 baud.
       ELRS's own chip firmware reports type 0xF3. Result: 0xF3, status 0.
 - [ ] GPIO26 (amplifier bias) is 0 V except while transmitting (`PA on` / `PA off` in the log)
 - [ ] Second LR1121 stays quiet. Its chip select is held high, but its antenna switch state is unknown.
-- [ ] Phone pairs over Bluetooth (default PIN 123456; change it afterwards)
+- [x] Phone pairs over Bluetooth with the MeshCore Android app (default PIN 123456; change it afterwards)
 - [ ] App shows 866.688 MHz, BW 62.5, SF8, CR5 before anything is sent
-- [ ] Messages are sent and received
+- [ ] Messages are sent and received (needs a second MeshCore device)
 - [ ] Changing frequency in the app keeps the selected power (`power: asked ...` in the log)
 
 ## Return to ELRS
 
-- [ ] Attaching a handset (CRSF on GPIO4) returns to ELRS
+- [x] Powering on with the radio attached starts ELRS, and with no radio starts mesh mode; switched both ways, ELRS settings kept
+- [ ] Attaching a handset (CRSF on GPIO4) while mesh mode is running returns to ELRS
 - [ ] Holding button 1 for 3 s returns to ELRS and it stays there
 - [x] Saved ELRS settings survive mesh mode, and the mesh identity survives a restart
 - [ ] Mesh identity and contacts survive a reflash
+
+## ELRS mode, on the 10 mW test build
+
+- [x] A 3.x receiver links and stays linked in a 2.4 GHz mode (bench only; packet rate and duration not recorded)
+- [ ] 900 MHz modes
 
 ## Before any flight, on the full-power build
 

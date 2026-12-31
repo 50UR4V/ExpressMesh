@@ -3,7 +3,7 @@
 One optional firmware image: normal ELRS when a handset is attached, a MeshCore Bluetooth
 companion radio when it is not. Target: RadioMaster Nomad (ESP32 + LR1121).
 
-**Status: based on ELRS 3.6.4. Boots into mesh mode on a real Nomad; the rest is untested. See "Before first power-on".**
+**Status: based on ELRS 3.6.4. Bluetooth pairing, a 2.4 GHz ELRS link and mode switching work on the bench at 10 mW; the rest is untested. See "Before first power-on".**
 
 ## Boot flow
 
