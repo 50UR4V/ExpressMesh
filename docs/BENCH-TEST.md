@@ -51,13 +51,14 @@ The log is on USB serial at 460800 baud.
 - [x] Boots, switches to mesh mode with no radio attached, and keeps saved settings after the flash
 - [x] Gemini links, FCC915 build (bench only; packet rate, power and duration not recorded)
 - [x] X-Band links, FCC915 build (same)
+- [x] Failsafe works in all modes the tester flies (bench only; individual modes not listed)
 - [ ] 900 MHz-only modes
 - [ ] Every power level can be selected, with no dropouts or excess heat
 
 ## Before any flight, on the full-power build
 
 - [ ] Regulatory domain matches the receivers. The build uses FCC915; a receiver built for another sub-GHz domain will not link in 900 MHz modes
-- [ ] ELRS bench test: binding, all packet rates used, telemetry, failsafe
+- [ ] ELRS bench test: binding, all packet rates used, telemetry (failsafe done, see above)
 - [ ] ELRS range test against the standard build
 
 ## Radio rules (India)

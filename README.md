@@ -8,7 +8,7 @@ airfield can message each other without mobile coverage.
 
 > [!WARNING]
 > **This is a prototype. Do not fly with it.** It has only been tested on one module, on the bench.
-> Full power, failsafe and range have not been tested.
+> Full power and range have not been tested.
 >
 > Never power the module without an antenna or dummy load on **every** port.
 
@@ -38,7 +38,8 @@ Mesh mode does not talk to ELRS receivers. More detail is in [docs/ARCHITECTURE.
 | Sending and receiving mesh messages | Not tested, needs a second MeshCore device |
 | Gemini and X-Band ELRS links, FCC915 | Work on the bench with the standard-power build |
 | 900 MHz-only ELRS modes | Not tested |
-| Full power, failsafe and range | Not tested |
+| Failsafe when the radio is switched off | Works on the bench in the modes the tester flies |
+| Full power and range | Not tested |
 
 The full checklist is in [docs/BENCH-TEST.md](docs/BENCH-TEST.md).
 
