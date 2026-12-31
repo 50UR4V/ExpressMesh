@@ -3,7 +3,7 @@
 One optional firmware image: normal ELRS when a handset is attached, a MeshCore Bluetooth
 companion radio when it is not. Target: RadioMaster Nomad (ESP32 + LR1121).
 
-**Status: based on ELRS 3.6.4. Bluetooth pairing, a 2.4 GHz ELRS link and mode switching work on the bench at 10 mW; the rest is untested. See "Before first power-on".**
+**Status: based on ELRS 3.6.4. Bluetooth pairing, mode switching, and 2.4 GHz, Gemini and X-Band ELRS links work on the bench; the rest is untested. See "Before first power-on".**
 
 ## Boot flow
 
@@ -44,6 +44,8 @@ Once a handset has been heard, mesh mode cannot start until the next restart.
 
 Requested power is rounded down to an ELRS power step. Chip drive and DAC values come from the
 module's own hardware layout. The amplifier bias is applied only while transmitting.
+Mesh mode is limited to 14 dBm (25 mW) in `meshmode/library.json`. ELRS mode keeps its standard power levels,
+except in the 10 mW test build.
 
 ## Bench test build
 

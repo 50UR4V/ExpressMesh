@@ -140,15 +140,15 @@ index 41910147..77e7974c 100644
  extends = env_common_esp82xx, radio_2400
  board_build.f_cpu = 80000000L
 diff --git a/src/user_defines.txt b/src/user_defines.txt
-index bf545bc4..e3495170 100644
+index bf545bc4..2ff7ccc6 100644
 --- a/src/user_defines.txt
 +++ b/src/user_defines.txt
-@@ -19,7 +19,7 @@
- # Domain is used to define correct frequency band for 900MHz hardware.
- #-DRegulatory_Domain_AU_915
- #-DRegulatory_Domain_EU_868
--#-DRegulatory_Domain_IN_866
-+-DRegulatory_Domain_IN_866
- #-DRegulatory_Domain_AU_433
+@@ -24,7 +24,7 @@
  #-DRegulatory_Domain_EU_433
  #-DRegulatory_Domain_US_433
+ #-DRegulatory_Domain_US_433_WIDE
+-#-DRegulatory_Domain_FCC_915
++-DRegulatory_Domain_FCC_915
+ #-DRegulatory_Domain_ISM_2400
+ #-DRegulatory_Domain_EU_CE_2400
+ 

@@ -38,16 +38,25 @@ The log is on USB serial at 460800 baud.
 - [ ] Attaching a handset (CRSF on GPIO4) while mesh mode is running returns to ELRS
 - [ ] Holding button 1 for 3 s returns to ELRS and it stays there
 - [x] Saved ELRS settings survive mesh mode, and the mesh identity survives a restart
-- [ ] Mesh identity and contacts survive a reflash
+- [x] Mesh identity, mesh settings, binding ID and ELRS settings survive an app-only reflash of a `-bound.bin` image.
+      2026-12-31: NVS and SPIFFS were byte-identical before and after, over two boots.
+- [ ] Mesh contacts survive a reflash (none were saved at the time)
 
 ## ELRS mode, on the 10 mW test build
 
 - [x] A 3.x receiver links and stays linked in a 2.4 GHz mode (bench only; packet rate and duration not recorded)
-- [ ] 900 MHz modes
+
+## ELRS mode, on the standard-power build (`scripts/build.sh mesh`)
+
+- [x] Boots, switches to mesh mode with no radio attached, and keeps saved settings after the flash
+- [x] Gemini links, FCC915 build (bench only; packet rate, power and duration not recorded)
+- [x] X-Band links, FCC915 build (same)
+- [ ] 900 MHz-only modes
+- [ ] Every power level can be selected, with no dropouts or excess heat
 
 ## Before any flight, on the full-power build
 
-- [ ] Regulatory domain matches the receivers. The build uses IN866; a receiver built for another sub-GHz domain will not link in 900 MHz modes
+- [ ] Regulatory domain matches the receivers. The build uses FCC915; a receiver built for another sub-GHz domain will not link in 900 MHz modes
 - [ ] ELRS bench test: binding, all packet rates used, telemetry, failsafe
 - [ ] ELRS range test against the standard build
 
@@ -55,4 +64,5 @@ The log is on USB serial at 460800 baud.
 
 866.688 MHz was chosen because it is inside the 865-867 MHz band; it is not an official MeshCore preset.
 Every radio in the group must use the same settings. The app can still select out-of-band frequencies.
-Power and duty-cycle limits have **not** been confirmed; check the 2021 DoT short-range device rules first.
+Mesh power is limited to 25 mW, based on a secondary source. Power and duty-cycle limits have **not** been confirmed
+against the official 2021 rules, G.S.R. 853(E).

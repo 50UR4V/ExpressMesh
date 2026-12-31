@@ -7,7 +7,7 @@ Attach the Nomad to your radio and it is a normal ExpressLRS transmitter module.
 airfield can message each other without mobile coverage.
 
 > [!WARNING]
-> **This is a prototype. Do not fly with it.** It has only been tested on one module, on the bench, at 10 mW.
+> **This is a prototype. Do not fly with it.** It has only been tested on one module, on the bench.
 > Full power, failsafe and range have not been tested.
 >
 > Never power the module without an antenna or dummy load on **every** port.
@@ -34,8 +34,10 @@ Mesh mode does not talk to ELRS receivers. More detail is in [docs/ARCHITECTURE.
 | Bluetooth pairing with the MeshCore Android app | Works |
 | 2.4 GHz ELRS link to a 3.x receiver | Works on the bench at 10 mW |
 | Switching modes at power-on, with ELRS settings kept | Works |
+| Settings, binding and mesh identity kept after a reflash | Works, using `copy_binding.py` |
 | Sending and receiving mesh messages | Not tested, needs a second MeshCore device |
-| 900 MHz ELRS modes | Not tested |
+| Gemini and X-Band ELRS links, FCC915 | Work on the bench with the standard-power build |
+| 900 MHz-only ELRS modes | Not tested |
 | Full power, failsafe and range | Not tested |
 
 The full checklist is in [docs/BENCH-TEST.md](docs/BENCH-TEST.md).
@@ -57,7 +59,8 @@ cd ExpressMesh
 scripts/setup.sh
 ```
 
-**Set your regulatory domain before building.** The default is `IN_866` (India). To change it, edit
+**Set your regulatory domain before building.** The default is `FCC_915`. It applies only to
+ELRS 900 MHz modes, including Gemini and X-Band, not to mesh mode. To change it, edit
 `ExpressLRS/src/user_defines.txt` and leave exactly one 900 MHz `Regulatory_Domain` line uncommented. It must match your
 receivers, or 900 MHz modes will not link.
 
@@ -70,7 +73,7 @@ scripts/build.sh test
 | Command | Output in `firmware/` | Use |
 |---|---|---|
 | `scripts/build.sh test` | `nomad-mesh-10mW-test.bin` | Limited to 10 mW in both modes. **Start here.** |
-| `scripts/build.sh mesh` | `nomad-mesh.bin` | Full power |
+| `scripts/build.sh mesh` | `nomad-mesh.bin` | Standard ELRS power levels up to 1 W; mesh mode limited to 25 mW |
 | `scripts/build.sh standard` | `nomad-standard.bin` | ExpressLRS without mesh mode, for comparison |
 
 ## Flash
@@ -120,6 +123,7 @@ To go back to exactly what you had before:
 | Bandwidth | 62.5 kHz |
 | Spreading factor | 8 |
 | Coding rate | 5 |
+| Power | 25 mW (14 dBm), which is also the maximum |
 
 These defaults were chosen for India's 865-867 MHz band and are not an official MeshCore preset. Mesh settings are
 separate from the ELRS regulatory domain, and the app does not stop you choosing a frequency that is illegal where you are.
@@ -128,6 +132,11 @@ separate from the ELRS regulatory domain, and the app does not stop you choosing
 
 You are responsible for using a frequency, power and duty cycle that are legal in your country. The limits for the
 default settings have not been confirmed, including for India.
+
+- **Mesh mode:** the 25 mW limit follows a [secondary source](https://www.autoabode.com/blog/lora-frequency-bands-india-wpc-rules-eta-compliance)
+  on India's 2021 rules for 865-868 MHz, which also gives a 1% duty cycle. The official text has not been checked, and
+  the firmware does not enforce that duty cycle. The limit is `MAX_LORA_TX_POWER` in `meshmode/library.json`.
+- **ELRS mode:** `FCC_915` uses 902-928 MHz, which is outside India's 865-868 MHz licence-free band.
 
 ## Project layout
 
@@ -144,7 +153,7 @@ default settings have not been confirmed, including for India.
 
 ## Contributing
 
-Test results are the most useful contribution right now, especially mesh messaging between two devices and 900 MHz ELRS.
+Test results are the most useful contribution right now, especially mesh messaging between two devices and 900 MHz-only ELRS modes.
 Open an issue with your build type, receiver version and what you saw. Never attach a flash backup or a `-bound.bin`
 file, because they contain your binding ID and possibly your WiFi password.
 
