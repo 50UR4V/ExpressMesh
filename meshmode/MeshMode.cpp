@@ -3,6 +3,7 @@
 #include <SPI.h>
 #include "MyMesh.h"
 #include "NimBLESerial.h"
+#include "PowerStep.h"
 #include "common.h"
 #include <driver/pcnt.h>
 #ifndef MESH_AUTO_MS
@@ -14,20 +15,22 @@ static constexpr uint32_t MAGIC = 0x4D455348;
 void ESP32Board::powerOff() { esp_restart(); }
 bool ESP32Board::startOTAUpdate(const char *, char *) { return false; }
 
-// {total dBm, chip dBm, DAC} from the ELRS hardware layout (power_values / power_values2)
-class NomadRadio : public CustomLR1121 { MeshBoard &b; int8_t want = 0; bool wantSet = false;
-public: NomadRadio(Module *m, MeshBoard &bd) : CustomLR1121(m), b(bd) {}
+// Output power comes from the module's own ELRS hardware layout
+class ModuleRadio : public CustomLR1121 { MeshBoard &b; int8_t want = 0; bool wantSet = false;
+public: ModuleRadio(Module *m, MeshBoard &bd) : CustomLR1121(m), b(bd) {}
   int16_t setOutputPower(int8_t dbm) override {
 #if defined(MESH_TEST)
-    if (dbm > 10) dbm = 10; // bench build: hard cap, whatever the app or saved settings ask for
+    if (dbm > 10) dbm = 10; // bench build: hard cap on the request, whatever the app or saved settings ask for
 #endif
     want = dbm; wantSet = true;
-    static const int8_t total[] = {10, 14, 17, 20, 24, 27, 30};
-    int n = hardware_int(HARDWARE_power_values_count), i = 0; if (n > 7) n = 7;
-    while (i + 1 < n && total[i + 1] <= dbm) i++;     // round down, never above the table
-    b.paLevel = hardware_i16_array(HARDWARE_power_values)[i];
-    MESH_DEBUG_PRINTLN("power: asked %d dBm, step %d dBm, chip %d dBm, DAC %u", dbm, total[i], hardware_i16_array(HARDWARE_power_values2)[i], b.paLevel);
-    return CustomLR1121::setOutputPower(hardware_i16_array(HARDWARE_power_values2)[i]); }
+    const int16_t *v2 = hardware_pin(HARDWARE_power_apc2) >= 0 ? hardware_i16_array(HARDWARE_power_values2) : nullptr;
+    const PowerStep p = powerStep(dbm, hardware_i16_array(HARDWARE_power_values), v2, hardware_int(HARDWARE_power_values_count), hardware_int(HARDWARE_power_min));
+    if (p.dac >= 0) b.paLevel = p.dac;
+    MESH_DEBUG_PRINTLN("power: asked %d dBm, step %d dBm, chip %d dBm, DAC %d%s", dbm, p.total, p.chip, p.dac, p.below ? ", below the calibrated range" : "");
+    int16_t st = CustomLR1121::setOutputPower(p.chip);
+    // Some modules' lowest step is above the mesh limit: also use the chip amplifier's lowest duty cycle
+    if (st == RADIOLIB_ERR_NONE && p.below && !v2) st = LR11x0::setOutputPower(p.chip, 0, 0, 0x00, 0x07, 0x02);
+    return st; }
   // CustomLR1121 re-applies the chip level here, which setOutputPower() above would misread as a total and drop to minimum
   int16_t setFrequency(float freq) override {
     MESH_DEBUG_PRINTLN("frequency: %.3f MHz", freq);
@@ -40,7 +43,7 @@ MeshBoard &board = *reinterpret_cast<MeshBoard *>(mb);
 CustomLR1121Wrapper &radio_driver = *reinterpret_cast<CustomLR1121Wrapper *>(md);
 ESP32RTCClock &rtc_clock = *reinterpret_cast<ESP32RTCClock *>(mc);
 SensorManager &sensors = *reinterpret_cast<SensorManager *>(ms);
-static NomadRadio *radio;
+static ModuleRadio *radio;
 mesh::LocalIdentity radio_new_identity() { RadioNoiseListener r(*radio); return mesh::LocalIdentity(&r); }
 
 static constexpr uint32_t STAY = 0x454C5253;
@@ -73,8 +76,8 @@ static bool crsfActive() { // two busy 100ms windows in a row
 static void die() { delay(2000); esp_restart(); }
 void MeshMode::run() {
 #if defined(MESH_TEST)
-  Serial.begin(460800, SERIAL_8N1, 3, 1); // USB serial on UART0. Never GPIO4, that is the CRSF pin.
-  Serial.println("\nMesh mode, 10 mW TEST BUILD");
+  Serial.begin(460800, SERIAL_8N1, 3, 1); // USB serial on UART0. Never the CRSF pin (GPIO4 on the Nomad).
+  Serial.println("\nMesh mode, TEST BUILD");
 #endif
   const int nss2 = hardware_pin(HARDWARE_radio_nss_2), fan = hardware_pin(HARDWARE_misc_fan_en), pa = hardware_pin(HARDWARE_power_apc2);
   if (nss2 >= 0) { pinMode(nss2, OUTPUT); digitalWrite(nss2, HIGH); }
@@ -82,7 +85,7 @@ void MeshMode::run() {
   new (mb) MeshBoard(); board.paPin = pa; if (pa >= 0) dacWrite(pa, 0);
   new (mc) ESP32RTCClock(); new (ms) SensorManager(); rtc_clock.begin();
   SPI.begin(hardware_pin(HARDWARE_radio_sck), hardware_pin(HARDWARE_radio_miso), hardware_pin(HARDWARE_radio_mosi));
-  radio = new NomadRadio(new Module(hardware_pin(HARDWARE_radio_nss), hardware_pin(HARDWARE_radio_dio1), hardware_pin(HARDWARE_radio_rst), hardware_pin(HARDWARE_radio_busy), SPI), board);
+  radio = new ModuleRadio(new Module(hardware_pin(HARDWARE_radio_nss), hardware_pin(HARDWARE_radio_dio1), hardware_pin(HARDWARE_radio_rst), hardware_pin(HARDWARE_radio_busy), SPI), board);
   new (md) CustomLR1121Wrapper(*radio, board);
   static const uint32_t dio[Module::RFSWITCH_MAX_PINS] = {RADIOLIB_LR11X0_DIO5, RADIOLIB_LR11X0_DIO6, RADIOLIB_LR11X0_DIO7, RADIOLIB_LR11X0_DIO8, RADIOLIB_NC};
   static const Module::RfSwitchMode_t tab[] = {{LR11x0::MODE_STBY,{0,0,0,0}},{LR11x0::MODE_RX,{0,0,1,0}},{LR11x0::MODE_TX,{0,0,0,1}},{LR11x0::MODE_TX_HP,{0,0,0,1}},{LR11x0::MODE_TX_HF,{0,1,0,0}},{LR11x0::MODE_GNSS,{0,0,0,0}},{LR11x0::MODE_WIFI,{1,0,0,0}},END_OF_MODE_TABLE};

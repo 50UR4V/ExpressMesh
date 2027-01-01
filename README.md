@@ -48,7 +48,8 @@ The full checklist is in [docs/BENCH-TEST.md](docs/BENCH-TEST.md).
 
 ## What you need
 
-- A RadioMaster Nomad (ESP32 with two LR1121 radios). No other module is supported.
+- A RadioMaster Nomad (ESP32 with two LR1121 radios). BAYCKRC dual-band modules can be built for but are
+  [untested](#bayckrc-dual-band-modules-untested). No other module is supported.
 - Receivers on **ExpressLRS 3.x**. This is based on 3.6.4 and will not link to 4.x receivers.
 - To flash from the browser: Chrome or Edge on a computer, and a USB data cable.
 - To build it yourself: macOS or Linux with git, Python 3 and about 2 GB of free space. Builds have only been tested on macOS.
@@ -86,6 +87,22 @@ scripts/build.sh test
 | `scripts/build.sh test` | `nomad-mesh-10mW-test.bin` | Limited to 10 mW in both modes. **Start here.** |
 | `scripts/build.sh mesh` | `nomad-mesh.bin` | Standard ELRS power levels up to 1 W; mesh mode limited to 25 mW |
 | `scripts/build.sh standard` | `nomad-standard.bin` | ExpressLRS without mesh mode, for comparison |
+
+### BAYCKRC dual-band modules (untested)
+
+**Nobody has run these builds on a real module yet.** Use them only if you can recover the module over USB and measure its
+output. The web flasher does not offer them. Add the board name to any build command:
+
+| Module | Example |
+|---|---|
+| 900/2400 Dual Band 1W Nano | `scripts/build.sh test bayck-nano` |
+| 900/2400 Dual Band 1W Nano Gemini | `scripts/build.sh test bayck-nano-gemini` |
+| 900/2400 Dual Band 1W Micro Gemini | `scripts/build.sh test bayck-micro-gemini` |
+
+- **Mesh power may exceed 25 mW.** The lowest level ExpressLRS defines for these modules is 50 mW. Mesh mode turns the
+  radio chip down as far as it goes, but the real output is unknown until it is measured.
+- The test build keeps ELRS at 50 mW, not 10 mW, for the same reason.
+- These modules have no button in their ExpressLRS layout, so leave mesh mode by power-cycling with the radio attached.
 
 ## Flash from the command line
 

@@ -12,6 +12,13 @@
 - Do not commit a binding phrase or WiFi password from `ExpressLRS/src/user_defines.txt`; it is part of that diff.
 - `setup.sh` leaves an existing `ExpressLRS/` alone. To pick up a new patch, move that folder away and run it again.
 
+## Adding a module
+
+Only LR1121 modules on ESP32 with 4 MB of flash and the standard antenna switch wiring (no `radio_rfsw_ctrl` in their
+ExpressLRS layout) fit the current code. Add the board to `scripts/build.sh` with its ExpressLRS target name. All boards share
+one compiled image; only the layout after the app differs. Do not add a board to the web flasher before it has passed
+[BENCH-TEST.md](BENCH-TEST.md) on real hardware.
+
 ## Updating the web flasher
 
 `docs/flash/` is served as it is, with no build step. To publish new images, commit the source first, build all three

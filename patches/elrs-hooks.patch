@@ -1,15 +1,15 @@
 diff --git a/src/lib/POWERMGNT/POWERMGNT.h b/src/lib/POWERMGNT/POWERMGNT.h
-index a6d3afc6..e3fdf3eb 100644
+index a6d3afc6..2a0bfd0f 100644
 --- a/src/lib/POWERMGNT/POWERMGNT.h
 +++ b/src/lib/POWERMGNT/POWERMGNT.h
 @@ -110,6 +110,12 @@ public:
          #else
              power = firmwareOptions.unlock_higher_power ? MaxPower : HighPower;
          #endif
-+        #if defined(MESH_TEST) // bench build: cap ELRS mode too
++        #if defined(MESH_TEST) // bench build: cap ELRS mode at 10 mW, or the module's minimum if that is higher
 +            if (power > PWR_10mW)
 +            {
-+                power = PWR_10mW;
++                power = MinPower > PWR_10mW ? MinPower : PWR_10mW;
 +            }
 +        #endif
          #if defined(Regulatory_Domain_EU_CE_2400)

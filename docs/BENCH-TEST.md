@@ -22,7 +22,7 @@ Restore the original (done and verified on 2026-12-31): `.venv/bin/python ~/.pla
 Power by XT30 with no radio attached. ELRS starts first, then the module restarts into mesh mode after 10 s.
 The log is on USB serial at 460800 baud.
 
-- [x] Log shows `Mesh mode, 10 mW TEST BUILD` (about 14 s after reset)
+- [x] Log shows `Mesh mode, TEST BUILD` (`10 mW TEST BUILD` in older images) (about 14 s after reset)
 - [x] LR1121 starts: `LR1121 begin, device type ...: 0`. If not, the module restarts and tries again.
       ELRS's own chip firmware reports type 0xF3. Result: 0xF3, status 0.
 - [ ] GPIO26 (amplifier bias) is 0 V except while transmitting (`PA on` / `PA off` in the log)

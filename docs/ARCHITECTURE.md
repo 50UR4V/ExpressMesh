@@ -28,8 +28,8 @@ Once a handset has been heard, mesh mode cannot start until the next restart.
 | Build | Bytes | Slot 1,966,080 |
 |---|---|---|
 | ELRS LR1121 TX | 1,651,184 | 84.0% |
-| ELRS + mesh | 1,845,952 | 93.9% |
-| ELRS + mesh, 10 mW test build | 1,853,984 | 94.3% |
+| ELRS + mesh | 1,846,080 | 93.9% |
+| ELRS + mesh, 10 mW test build | 1,854,192 | 94.3% |
 
 - Partition table unchanged, so both ELRS update slots still work and WiFi updates stay possible.
 - MeshCore's Bluedroid interface is replaced by one on NimBLE, which ELRS already includes.
@@ -44,6 +44,9 @@ Once a handset has been heard, mesh mode cannot start until the next restart.
 
 Requested power is rounded down to an ELRS power step. Chip drive and DAC values come from the
 module's own hardware layout. The amplifier bias is applied only while transmitting.
+Modules without a bias pin, such as BAYCKRC dual band, are set by chip drive alone. Below their lowest ELRS step (50 mW),
+the chip is turned down by the difference, to -17 dBm at most, with its amplifier at the lowest duty cycle. That range is
+uncalibrated and has not been measured. The step choice is in `meshmode/PowerStep.h`.
 Mesh mode is limited to 14 dBm (25 mW) in `meshmode/library.json`. ELRS mode keeps its standard power levels,
 except in the 10 mW test build.
 
