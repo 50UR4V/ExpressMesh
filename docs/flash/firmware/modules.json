@@ -1,0 +1,489 @@
+[
+ {
+  "id": "axis.tx_2400.thor",
+  "product": "AXIS Thor 2.4GHz TX",
+  "lua": "AXIS THOR 2400TX",
+  "radio": "sx128x",
+  "mesh": false,
+  "lowest": 10,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_busy\": 21, \"radio_dio1\": 4, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 5, \"radio_rst\": 14, \"radio_sck\": 18, \"power_rxen\": 27, \"power_txen\": 26, \"power_lna_gain\": 12, \"power_min\": 0, \"power_high\": 6, \"power_max\": 6, \"power_default\": 2, \"power_control\": 0, \"power_values\": [-16, -12, -9, -6, -2, 0, 7], \"five_way1\": 39, \"five_way2\": 35, \"five_way3\": 34, \"led_rgb\": 25, \"led_rgb_isgrb\": true, \"screen_cs\": 22, \"screen_dc\": 12, \"screen_mosi\": 16, \"screen_rst\": 0, \"screen_sck\": 17, \"screen_type\": 4, \"screen_bl\": 15, \"use_backpack\": true, \"debug_backpack_baud\": 420000, \"debug_backpack_rx\": 3, \"debug_backpack_tx\": 1, \"i2c_scl\": 32, \"i2c_sda\": 33, \"thermal_lm75a\": true}",
+  "logo": "axis_tft.bin"
+ },
+ {
+  "id": "bayckrc.tx_dual.micro_gemini",
+  "product": "BAYCKRC 900/2400 Dual Band 1W Micro Gemini TX",
+  "lua": "B 9002G4MicroGTX",
+  "radio": "lr1121",
+  "mesh": true,
+  "lowest": 50,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_miso\": 33, \"radio_mosi\": 32, \"radio_sck\": 25, \"radio_busy\": 36, \"radio_dio1\": 37, \"radio_nss\": 27, \"radio_rst\": 26, \"radio_rfo_hf\": true, \"radio_dcdc\": true, \"power_min\": 2, \"power_high\": 6, \"power_max\": 7, \"power_default\": 3, \"power_control\": 0, \"power_values\": [-15, -11, -7, -3, 1, 5], \"power_values_dual\": [-15, -11, -7, -4, 3, 3], \"power_lna_gain\": 14, \"led_rgb\": 12, \"led_rgb_isgrb\": true, \"ledidx_rgb_status\": [0], \"ledidx_rgb_boot\": [0], \"use_backpack\": true, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 18, \"debug_backpack_tx\": 5, \"backpack_boot\": 23, \"backpack_en\": 14, \"passthrough_baud\": 230400, \"misc_fan_en\": 4, \"radio_busy_2\": 39, \"radio_dio1_2\": 34, \"radio_nss_2\": 15, \"radio_rst_2\": 21}"
+ },
+ {
+  "id": "bayckrc.tx_dual.nano_gemini",
+  "product": "BAYCKRC 900/2400 Dual Band 1W Nano Gemini TX",
+  "lua": "B 9002G4 NanoGTX",
+  "radio": "lr1121",
+  "mesh": true,
+  "lowest": 50,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_miso\": 33, \"radio_mosi\": 32, \"radio_sck\": 25, \"radio_busy\": 36, \"radio_dio1\": 37, \"radio_nss\": 27, \"radio_rst\": 26, \"radio_rfo_hf\": true, \"radio_dcdc\": true, \"power_min\": 2, \"power_high\": 6, \"power_max\": 7, \"power_default\": 3, \"power_control\": 0, \"power_values\": [-16, -12, -8, -5, 0, 5], \"power_values_dual\": [-17, -14, -9, -6, 1, 1], \"power_lna_gain\": 14, \"led_rgb\": 12, \"led_rgb_isgrb\": true, \"ledidx_rgb_status\": [0], \"ledidx_rgb_boot\": [0], \"use_backpack\": true, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 18, \"debug_backpack_tx\": 5, \"backpack_boot\": 23, \"backpack_en\": 14, \"passthrough_baud\": 230400, \"misc_fan_en\": 4, \"radio_busy_2\": 39, \"radio_dio1_2\": 34, \"radio_nss_2\": 15, \"radio_rst_2\": 21}"
+ },
+ {
+  "id": "bayckrc.tx_dual.nano",
+  "product": "BAYCKRC 900/2400 Dual Band 1W Nano TX",
+  "lua": "B 9002G4 Nano TX",
+  "radio": "lr1121",
+  "mesh": true,
+  "lowest": 50,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_miso\": 33, \"radio_mosi\": 32, \"radio_sck\": 25, \"radio_busy\": 36, \"radio_dio1\": 37, \"radio_nss\": 27, \"radio_rst\": 26, \"radio_rfo_hf\": true, \"radio_dcdc\": true, \"power_min\": 2, \"power_high\": 6, \"power_max\": 7, \"power_default\": 3, \"power_control\": 0, \"power_values\": [-16, -12, -8, -5, 0, 5], \"power_values_dual\": [-17, -14, -9, -6, 1, 1], \"power_lna_gain\": 14, \"led_rgb\": 12, \"led_rgb_isgrb\": true, \"ledidx_rgb_status\": [0], \"ledidx_rgb_boot\": [0], \"use_backpack\": true, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 18, \"debug_backpack_tx\": 5, \"backpack_boot\": 23, \"backpack_en\": 14, \"passthrough_baud\": 230400, \"misc_fan_en\": 4}"
+ },
+ {
+  "id": "betafpv.tx_2400.micro1w",
+  "product": "BETAFPV 2.4GHz 1W Micro TX",
+  "lua": "BFPV 2G4Micro1W",
+  "radio": "sx128x",
+  "mesh": false,
+  "lowest": 25,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_busy\": 21, \"radio_dio1\": 4, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 5, \"radio_rst\": 14, \"radio_sck\": 18, \"power_rxen\": 27, \"power_txen\": 26, \"power_lna_gain\": 12, \"power_min\": 1, \"power_high\": 6, \"power_max\": 6, \"power_default\": 2, \"power_control\": 0, \"power_values\": [-18, -15, -12, -7, -4, 2], \"joystick\": 25, \"joystick_values\": [2839, 2191, 1616, 3511, 0, 4095], \"led_rgb\": 16, \"led_rgb_isgrb\": true, \"screen_sck\": 32, \"screen_sda\": 22, \"screen_type\": 1, \"screen_reversed\": 1, \"use_backpack\": true, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 3, \"debug_backpack_tx\": 1, \"misc_fan_en\": 17}",
+  "logo": "betafpv.bin"
+ },
+ {
+  "id": "betafpv.tx_2400.micro2g4",
+  "product": "BETAFPV 2.4GHz Micro TX",
+  "lua": "BETAFPV2G4Micro",
+  "radio": "sx128x",
+  "mesh": false,
+  "lowest": 10,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_busy\": 21, \"radio_dio1\": 4, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 5, \"radio_rst\": 14, \"radio_sck\": 18, \"power_rxen\": 27, \"power_txen\": 26, \"power_lna_gain\": 12, \"power_min\": 0, \"power_high\": 5, \"power_max\": 5, \"power_default\": 2, \"power_control\": 0, \"power_values\": [-18, -15, -11, -8, -4, 3], \"joystick\": 25, \"joystick_values\": [2839, 2191, 1616, 3511, 0, 4095], \"led_rgb\": 16, \"led_rgb_isgrb\": true, \"screen_sck\": 32, \"screen_sda\": 22, \"screen_type\": 1, \"screen_reversed\": 1, \"use_backpack\": true, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 3, \"debug_backpack_tx\": 1, \"misc_fan_en\": 17}",
+  "logo": "betafpv.bin"
+ },
+ {
+  "id": "betafpv.tx_2400.nano2g4",
+  "product": "BETAFPV 2.4GHz Nano TX",
+  "lua": "BETAFPV 2G4Nano",
+  "radio": "sx128x",
+  "mesh": false,
+  "lowest": 10,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_busy\": 21, \"radio_dio1\": 4, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 5, \"radio_rst\": 14, \"radio_sck\": 18, \"power_rxen\": 27, \"power_txen\": 26, \"power_lna_gain\": 12, \"power_min\": 0, \"power_high\": 5, \"power_max\": 5, \"power_default\": 2, \"power_control\": 0, \"power_values\": [-18, -15, -13, -9, -4, 3], \"button\": 25, \"led_blue\": 17, \"led_green\": 16, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 3, \"debug_backpack_tx\": 1}"
+ },
+ {
+  "id": "betafpv.tx_2400.nanov2",
+  "product": "BETAFPV 2.4GHz Nano TX V2",
+  "lua": "BETAFPV 2G4Nano",
+  "radio": "sx128x",
+  "mesh": false,
+  "lowest": 25,
+  "layout": "{\"serial_rx\": 21, \"serial_tx\": 21, \"radio_miso\": 33, \"radio_mosi\": 32, \"radio_sck\": 25, \"radio_busy\": 36, \"radio_dio1\": 37, \"radio_nss\": 27, \"radio_rst\": 26, \"radio_dcdc\": true, \"power_rxen\": 10, \"power_txen\": 14, \"power_lna_gain\": 12, \"power_min\": 1, \"power_high\": 6, \"power_max\": 6, \"power_default\": 2, \"power_control\": 0, \"power_values\": [-18, -15, -12, -7, -4, 2], \"led_rgb\": 22, \"led_rgb_isgrb\": true, \"misc_fan_en\": 12, \"button\": 4, \"button2\": 2, \"use_backpack\": true, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 18, \"debug_backpack_tx\": 5, \"backpack_boot\": 23, \"backpack_en\": 19, \"passthrough_baud\": 230400}"
+ },
+ {
+  "id": "betafpv.tx_900.micro900",
+  "product": "BETAFPV 900MHz Micro TX",
+  "lua": "BETAFPV 900Micro",
+  "radio": "sx127x",
+  "mesh": true,
+  "lowest": 100,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_dio0\": 4, \"radio_dio1\": 2, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 5, \"radio_rst\": 14, \"radio_sck\": 18, \"radio_rfo_hf\": true, \"power_rxen\": 27, \"power_txen\": 26, \"power_min\": 3, \"power_high\": 5, \"power_max\": 5, \"power_default\": 3, \"power_control\": 0, \"power_values\": [0, 3, 8], \"joystick\": 25, \"joystick_values\": [2839, 2191, 1616, 3511, 0, 4095], \"led_rgb\": 16, \"led_rgb_isgrb\": true, \"screen_sck\": 32, \"screen_sda\": 22, \"screen_type\": 1, \"screen_reversed\": 1, \"use_backpack\": true, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 3, \"debug_backpack_tx\": 1, \"misc_fan_en\": 17}",
+  "logo": "betafpv.bin"
+ },
+ {
+  "id": "betafpv.tx_900.micro900v2",
+  "product": "BETAFPV 900MHz Micro TX V2",
+  "lua": "BFPV Micro TX V2",
+  "radio": "sx127x",
+  "mesh": true,
+  "lowest": 10,
+  "layout": "{\"serial_rx\": 21, \"serial_tx\": 21, \"radio_miso\": 33, \"radio_mosi\": 32, \"radio_sck\": 25, \"radio_dio0\": 34, \"radio_dio1\": 35, \"radio_nss\": 2, \"radio_rst\": 13, \"power_min\": 0, \"power_high\": 7, \"power_max\": 7, \"power_default\": 2, \"power_control\": 3, \"power_values\": [55, 80, 90, 103, 118, 137, 165, 210], \"power_apc2\": 26, \"joystick\": 39, \"joystick_values\": [2839, 2191, 1616, 3511, 0, 4095], \"led_rgb\": 22, \"led_rgb_isgrb\": true, \"misc_fan_en\": 27, \"screen_sck\": 4, \"screen_sda\": 14, \"screen_type\": 1, \"screen_reversed\": 1, \"use_backpack\": true, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 18, \"debug_backpack_tx\": 5, \"backpack_boot\": 23, \"backpack_en\": 19, \"passthrough_baud\": 230400}",
+  "logo": "betafpv.bin"
+ },
+ {
+  "id": "betafpv.tx_900.nano900",
+  "product": "BETAFPV 900MHz Nano TX",
+  "lua": "BETAFPV 900Nano",
+  "radio": "sx127x",
+  "mesh": true,
+  "lowest": 100,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_dio0\": 4, \"radio_dio1\": 2, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 5, \"radio_rst\": 14, \"radio_sck\": 18, \"radio_rfo_hf\": true, \"power_rxen\": 27, \"power_txen\": 26, \"power_min\": 3, \"power_high\": 5, \"power_max\": 5, \"power_default\": 3, \"power_control\": 0, \"power_values\": [0, 3, 8], \"button\": 25, \"led_blue\": 17, \"led_green\": 16, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 3, \"debug_backpack_tx\": 1}"
+ },
+ {
+  "id": "betafpv.tx_900.nanov2",
+  "product": "BETAFPV 900MHz Nano TX V2",
+  "lua": "BETAFPV 900Nano",
+  "radio": "sx127x",
+  "mesh": true,
+  "lowest": 10,
+  "layout": "{\"serial_rx\": 21, \"serial_tx\": 21, \"radio_miso\": 33, \"radio_mosi\": 32, \"radio_sck\": 25, \"radio_busy\": 36, \"radio_dio0\": 37, \"radio_nss\": 27, \"radio_rst\": 14, \"power_min\": 0, \"power_high\": 7, \"power_max\": 7, \"power_default\": 2, \"power_control\": 3, \"power_values\": [10, 20, 30, 40, 60, 110, 150, 225], \"power_apc2\": 26, \"led_rgb\": 22, \"led_rgb_isgrb\": true, \"misc_fan_en\": 12, \"button\": 4, \"button2\": 2, \"use_backpack\": true, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 18, \"debug_backpack_tx\": 5, \"backpack_boot\": 23, \"backpack_en\": 19, \"passthrough_baud\": 230400}"
+ },
+ {
+  "id": "betafpv.tx_2400.superg",
+  "product": "BETAFPV SuperG 2.4GHz Gemini TX",
+  "lua": "BFPV SuperG 2G4",
+  "radio": "sx128x",
+  "mesh": false,
+  "lowest": 25,
+  "layout": "{\"serial_rx\": 21, \"serial_tx\": 21, \"radio_miso\": 33, \"radio_mosi\": 32, \"radio_sck\": 25, \"radio_busy\": 36, \"radio_dio1\": 37, \"radio_nss\": 27, \"radio_rst\": 26, \"radio_busy_2\": 39, \"radio_dio1_2\": 34, \"radio_nss_2\": 13, \"radio_rst_2\": -1, \"power_rxen\": 10, \"power_txen\": 14, \"power_rxen_2\": 9, \"power_txen_2\": 15, \"power_lna_gain\": 12, \"power_min\": 1, \"power_high\": 6, \"power_max\": 6, \"power_default\": 2, \"power_control\": 0, \"power_values\": [-18, -15, -12, -7, -4, 2], \"led_rgb\": 22, \"led_rgb_isgrb\": true, \"radio_dcdc\": true, \"use_backpack\": true, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 18, \"debug_backpack_tx\": 5, \"backpack_boot\": 23, \"backpack_en\": 19, \"misc_fan_en\": 12, \"button\": 2, \"button2\": 4, \"passthrough_baud\": 230400}"
+ },
+ {
+  "id": "dakefpv.tx_2400.max-1w",
+  "product": "DAKEFPV 2.4GHz Micro MAX 1W TX",
+  "lua": "DKFPV 2400TX 1W",
+  "radio": "lr1121",
+  "mesh": false,
+  "lowest": 25,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_busy\": 38, \"radio_dio1\": 39, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 5, \"radio_rst\": 22, \"radio_sck\": 18, \"radio_dcdc\": true, \"power_min\": 1, \"power_high\": 6, \"power_max\": 6, \"power_default\": 5, \"joystick\": 35, \"joystick_values\": [1977, 3135, 2619, 0, 1322, 4095], \"led_rgb\": 21, \"led_rgb_isgrb\": true, \"screen_type\": 4, \"screen_dc\": 14, \"screen_mosi\": 12, \"screen_rst\": 33, \"screen_sck\": 2, \"screen_bl\": 32, \"screen_cs\": -1, \"screen_reversed\": true, \"use_backpack\": true, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 16, \"debug_backpack_tx\": 17, \"backpack_boot\": 15, \"backpack_en\": 25, \"passthrough_baud\": 230400, \"misc_fan_en\": 4, \"power_control\": 0, \"power_values\": null, \"power_values_dual\": [-18, -16, -14, -8, -5, -1], \"power_lna_gain\": 15}",
+  "logo": "dakefpv_tft.bin"
+ },
+ {
+  "id": "dakefpv.tx_900.max",
+  "product": "DAKEFPV 900MHz Micro MAX 2W TX",
+  "lua": "DKFPV 900TX 2W",
+  "radio": "lr1121",
+  "mesh": true,
+  "lowest": 10,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_busy\": 38, \"radio_dio1\": 39, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 5, \"radio_rst\": 22, \"radio_sck\": 18, \"radio_dcdc\": true, \"power_min\": 0, \"power_high\": 7, \"power_max\": 7, \"power_default\": 5, \"joystick\": 35, \"joystick_values\": [1977, 3135, 2619, 0, 1322, 4095], \"led_rgb\": 21, \"led_rgb_isgrb\": true, \"screen_type\": 4, \"screen_dc\": 14, \"screen_mosi\": 12, \"screen_rst\": 33, \"screen_sck\": 2, \"screen_bl\": 32, \"screen_cs\": -1, \"screen_reversed\": true, \"use_backpack\": true, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 16, \"debug_backpack_tx\": 17, \"backpack_boot\": 15, \"backpack_en\": 25, \"passthrough_baud\": 230400, \"misc_fan_en\": 4, \"radio_rfo_hf\": true, \"power_apc2\": 26, \"power_control\": 3, \"power_values\": [245, 245, 245, 245, 245, 245, 245, 245], \"power_values2\": [-15, -12, -10, -7, -4, 0, 5, 8], \"power_values_dual\": null}",
+  "logo": "dakefpv_tft.bin"
+ },
+ {
+  "id": "diy.tx_900.e19",
+  "product": "DIY ESP32 E19 900MHz TX",
+  "lua": "DIY900 E19",
+  "radio": "sx127x",
+  "mesh": true,
+  "lowest": 50,
+  "layout": "{\"serial_rx\": 2, \"serial_tx\": 2, \"radio_dio0\": 26, \"radio_dio1\": 25, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 5, \"radio_rst\": 14, \"radio_sck\": 18, \"power_rxen\": 13, \"power_txen\": 12, \"power_min\": 2, \"power_high\": 4, \"power_max\": 6, \"power_default\": 2, \"power_control\": 0, \"power_values\": [114, 117, 120, 124, 127], \"led\": 27}"
+ },
+ {
+  "id": "diy.tx_2400.e28",
+  "product": "DIY ESP32 E28 2.4GHz TX",
+  "lua": "DIY2400 E28",
+  "radio": "sx128x",
+  "mesh": false,
+  "lowest": 10,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_busy\": 21, \"radio_dio1\": 4, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 5, \"radio_rst\": 14, \"radio_sck\": 18, \"power_rxen\": 27, \"power_txen\": 26, \"power_lna_gain\": 12, \"power_min\": 0, \"power_high\": 4, \"power_max\": 4, \"power_default\": 2, \"power_control\": 0, \"power_values\": [-15, -11, -8, -5, -1], \"led_rgb\": 15, \"led_rgb_isgrb\": true, \"screen_cs\": 2, \"screen_dc\": 22, \"screen_mosi\": 32, \"screen_rst\": 16, \"screen_sck\": 33, \"screen_sda\": 32, \"screen_type\": 0, \"use_backpack\": false, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 3, \"debug_backpack_tx\": 1, \"misc_fan_en\": 17}"
+ },
+ {
+  "id": "diy.tx_2400.f27",
+  "product": "DIY ESP32 F27 2.4GHz TX",
+  "lua": "DIY2400 F27",
+  "radio": "sx128x",
+  "mesh": false,
+  "lowest": 10,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_busy\": 21, \"radio_dio1\": 4, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 5, \"radio_rst\": 14, \"radio_sck\": 18, \"power_rxen\": 27, \"power_txen\": 26, \"power_lna_gain\": 12, \"power_min\": 0, \"power_high\": 4, \"power_max\": 4, \"power_default\": 2, \"power_control\": 0, \"power_values\": [-4, 0, 3, 6, 12], \"led_rgb\": 15, \"led_rgb_isgrb\": true, \"screen_cs\": 2, \"screen_dc\": 22, \"screen_mosi\": 32, \"screen_rst\": 16, \"screen_sck\": 33, \"screen_sda\": 32, \"screen_type\": 0, \"use_backpack\": false, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 3, \"debug_backpack_tx\": 1, \"misc_fan_en\": 17}"
+ },
+ {
+  "id": "diy.tx_900.rfm95",
+  "product": "DIY ESP32 RFM95 900MHz TX",
+  "lua": "DIY900 RFM95",
+  "radio": "sx127x",
+  "mesh": true,
+  "lowest": 10,
+  "layout": "{\"serial_rx\": 2, \"serial_tx\": 2, \"radio_dio0\": 26, \"radio_dio1\": 25, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 5, \"radio_rst\": 14, \"radio_sck\": 18, \"power_rxen\": 13, \"power_txen\": 12, \"power_min\": 0, \"power_high\": 2, \"power_max\": 2, \"power_default\": 2, \"power_control\": 0, \"power_values\": [120, 124, 127], \"led\": 27}"
+ },
+ {
+  "id": "diy.tx_2400.mini",
+  "product": "DIY Mini ESP32 SX1280 2.4GHz TX",
+  "lua": "DIY2400 Mini",
+  "radio": "sx128x",
+  "mesh": false,
+  "lowest": 10,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_busy\": 21, \"radio_dio1\": 4, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 5, \"radio_rst\": 14, \"radio_sck\": 18, \"power_lna_gain\": 0, \"power_min\": 0, \"power_high\": 1, \"power_max\": 1, \"power_default\": 1, \"power_control\": 0, \"power_values\": [8, 13], \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 3, \"debug_backpack_tx\": 1}"
+ },
+ {
+  "id": "diy.tx_900.ttgov1",
+  "product": "DIY TTGO V1 900MHz TX",
+  "lua": "DIY900 TTGO V1",
+  "radio": "sx127x",
+  "mesh": true,
+  "lowest": 10,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_dio0\": 26, \"radio_miso\": 19, \"radio_mosi\": 27, \"radio_nss\": 18, \"radio_rst\": 14, \"radio_sck\": 5, \"power_min\": 0, \"power_high\": 2, \"power_max\": 2, \"power_default\": 2, \"power_control\": 0, \"power_values\": [120, 124, 127], \"button\": 0, \"led\": 2, \"screen_rst\": 16, \"screen_sck\": 15, \"screen_sda\": 4, \"screen_type\": 1}",
+  "logo": "elrs64.bin"
+ },
+ {
+  "id": "diy.tx_900.ttgov2",
+  "product": "DIY TTGO V2 900MHz TX",
+  "lua": "DIY900 TTGO V2",
+  "radio": "sx127x",
+  "mesh": true,
+  "lowest": 10,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_dio0\": 26, \"radio_miso\": 19, \"radio_mosi\": 27, \"radio_nss\": 18, \"radio_rst\": 23, \"radio_sck\": 5, \"power_min\": 0, \"power_high\": 2, \"power_max\": 2, \"power_default\": 2, \"power_control\": 0, \"power_values\": [120, 124, 127], \"screen_sck\": 22, \"screen_sda\": 21, \"screen_type\": 1, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 3, \"debug_backpack_tx\": 1, \"led\": 25}",
+  "logo": "elrs64.bin"
+ },
+ {
+  "id": "emax.tx_2400.nano",
+  "product": "EMAX Nano 2.4GHz TX",
+  "lua": "EMAX NANO 2G4TX",
+  "radio": "sx128x",
+  "mesh": false,
+  "lowest": 10,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_busy\": 21, \"radio_dio1\": 4, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 5, \"radio_rst\": 14, \"radio_sck\": 18, \"power_rxen\": 27, \"power_txen\": 26, \"power_lna_gain\": 12, \"power_min\": 0, \"power_high\": 6, \"power_max\": 6, \"power_default\": 2, \"power_control\": 0, \"power_values\": [-18, -15, -12, -9, -4, -1, 3], \"led_rgb\": 12, \"led_rgb_isgrb\": true, \"use_backpack\": true, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 16, \"debug_backpack_tx\": 17, \"backpack_boot\": 15, \"backpack_en\": 25, \"passthrough_baud\": 230400, \"misc_fan_en\": 22}"
+ },
+ {
+  "id": "emax.tx_900.nano",
+  "product": "EMAX Nano 900MHz TX",
+  "lua": "EMAX NANO 900TX",
+  "radio": "sx127x",
+  "mesh": true,
+  "lowest": 10,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_dio0\": 4, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 5, \"radio_rst\": 14, \"radio_sck\": 18, \"power_rxen\": 12, \"power_min\": 0, \"power_high\": 7, \"power_max\": 7, \"power_default\": 2, \"power_control\": 3, \"power_values\": [10, 20, 30, 40, 60, 110, 150, 225], \"power_apc2\": 26, \"led_rgb\": 27, \"led_rgb_isgrb\": true, \"use_backpack\": true, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 16, \"debug_backpack_tx\": 17, \"backpack_boot\": 15, \"backpack_en\": 25, \"passthrough_baud\": 230400, \"misc_fan_en\": 32}"
+ },
+ {
+  "id": "emax.tx_2400.plain",
+  "product": "EMAX OLED 2.4GHz TX",
+  "lua": "EMAX 2400TX",
+  "radio": "sx128x",
+  "mesh": false,
+  "lowest": 10,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_busy\": 21, \"radio_dio1\": 4, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 5, \"radio_rst\": 14, \"radio_sck\": 18, \"power_rxen\": 27, \"power_txen\": 26, \"power_lna_gain\": 12, \"power_min\": 0, \"power_high\": 6, \"power_max\": 6, \"power_default\": 2, \"power_control\": 0, \"power_values\": [-18, -15, -12, -9, -4, -1, 3], \"joystick\": 35, \"joystick_values\": [1905, 1160, 580, 2580, 0, 4095], \"led_rgb\": 12, \"led_rgb_isgrb\": true, \"screen_sck\": 32, \"screen_sda\": 33, \"screen_type\": 1, \"screen_reversed\": 1, \"use_backpack\": true, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 16, \"debug_backpack_tx\": 17, \"backpack_boot\": 15, \"backpack_en\": 25, \"passthrough_baud\": 230400, \"misc_fan_en\": 22}",
+  "logo": "emax.bin"
+ },
+ {
+  "id": "emax.tx_900.plain",
+  "product": "EMAX OLED 900MHz TX",
+  "lua": "EMAX 900TX",
+  "radio": "sx127x",
+  "mesh": true,
+  "lowest": 10,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_dio0\": 4, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 5, \"radio_rst\": 14, \"radio_sck\": 18, \"power_rxen\": 12, \"power_min\": 0, \"power_high\": 7, \"power_max\": 7, \"power_default\": 2, \"power_control\": 3, \"power_values\": [30, 40, 50, 60, 80, 90, 130, 225], \"power_apc2\": 26, \"joystick\": 33, \"joystick_values\": [2010, 1230, 635, 2730, 0, 4095], \"led_rgb\": 27, \"led_rgb_isgrb\": true, \"screen_sck\": 21, \"screen_sda\": 22, \"screen_type\": 1, \"screen_reversed\": 1, \"use_backpack\": true, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 16, \"debug_backpack_tx\": 17, \"backpack_boot\": 15, \"backpack_en\": 25, \"passthrough_baud\": 230400, \"misc_fan_en\": 32}",
+  "logo": "emax.bin"
+ },
+ {
+  "id": "geprc.tx_dual.linkflow",
+  "product": "GEPRC LINKFLOW 900/2400 Dual-Band TX",
+  "lua": "GEPRC DB TX",
+  "radio": "lr1121",
+  "mesh": true,
+  "lowest": 50,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_busy\": 4, \"radio_dio1\": 21, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 5, \"radio_rst\": 14, \"radio_sck\": 18, \"radio_dcdc\": true, \"radio_rfo_hf\": true, \"radio_rfsw_ctrl\": [31, 0, 12, 4, 4, 26, 0, 25], \"power_apc2\": 26, \"power_min\": 2, \"power_high\": 6, \"power_max\": 6, \"power_default\": 2, \"power_control\": 3, \"power_lna_gain\": 0, \"power_values\": [194, 194, 194, 200, 208, 216], \"power_values2\": [-19, -16, -12, -9, -5, 1], \"power_values_dual\": [-14, -9, -5, -1, 3, 3], \"led_rgb\": 27, \"led_rgb_isgrb\": true, \"screen_type\": 0, \"use_backpack\": true, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 16, \"debug_backpack_tx\": 17, \"backpack_boot\": 15, \"backpack_en\": 25, \"passthrough_baud\": 230400, \"misc_fan_pwm\": 32, \"misc_fan_speeds\": [47, 63, 95, 127, 191, 215, 255, 255]}"
+ },
+ {
+  "id": "geprc.tx_900.linkflow",
+  "product": "GEPRC LINKFLOW 900M TX",
+  "lua": "LINKFLOW 900 TX",
+  "radio": "sx127x",
+  "mesh": true,
+  "lowest": 50,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_sck\": 18, \"radio_dio0\": 4, \"radio_dio1\": 21, \"radio_nss\": 5, \"radio_rst\": 14, \"power_rxen\": 12, \"power_min\": 2, \"power_high\": 7, \"power_max\": 7, \"power_default\": 2, \"power_control\": 3, \"power_values\": [0, 22, 50, 75, 130, 225], \"power_apc2\": 26, \"led_rgb\": 27, \"led_rgb_isgrb\": true, \"misc_fan_en\": 32, \"use_backpack\": true, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 16, \"debug_backpack_tx\": 17, \"backpack_boot\": 15, \"backpack_en\": 25, \"passthrough_baud\": 230400}"
+ },
+ {
+  "id": "geprc.tx_900.linkflow-v2",
+  "product": "GEPRC LINKFLOW 900M TX V2",
+  "lua": "GEPRC 900 TX V2",
+  "radio": "lr1121",
+  "mesh": true,
+  "lowest": 50,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_busy\": 4, \"radio_dio1\": 21, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 5, \"radio_rst\": 14, \"radio_sck\": 18, \"radio_dcdc\": true, \"radio_rfo_hf\": true, \"radio_rfsw_ctrl\": [31, 0, 12, 4, 4, 26, 0, 25], \"power_apc2\": 26, \"power_min\": 2, \"power_high\": 7, \"power_max\": 7, \"power_default\": 2, \"power_control\": 3, \"power_lna_gain\": 0, \"power_values\": [194, 194, 194, 200, 208, 216], \"power_values2\": [-19, -16, -12, -9, -5, 1], \"power_values_dual\": null, \"led_rgb\": 27, \"led_rgb_isgrb\": true, \"screen_type\": 0, \"use_backpack\": true, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 16, \"debug_backpack_tx\": 17, \"backpack_boot\": 15, \"backpack_en\": 25, \"passthrough_baud\": 230400, \"misc_fan_pwm\": 32, \"misc_fan_speeds\": [47, 63, 95, 127, 191, 215, 255, 255]}"
+ },
+ {
+  "id": "happymodel.tx_2400.es24",
+  "product": "HappyModel ES24 2.4GHz TX",
+  "lua": "HM ES24TX",
+  "radio": "sx128x",
+  "mesh": false,
+  "lowest": 10,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_busy\": 21, \"radio_dio1\": 4, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 5, \"radio_rst\": 14, \"radio_sck\": 18, \"radio_dcdc\": true, \"power_rxen\": 27, \"power_txen\": 26, \"power_lna_gain\": 12, \"power_min\": 0, \"power_high\": 4, \"power_max\": 4, \"power_default\": 2, \"power_control\": 0, \"power_values\": [-17, -13, -9, -6, -2], \"led_rgb\": 15, \"led_rgb_isgrb\": true, \"use_backpack\": true, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 3, \"debug_backpack_tx\": 1, \"misc_fan_en\": 17}"
+ },
+ {
+  "id": "happymodel.tx_2400.es24pro",
+  "product": "HappyModel ES24 Pro 2.4GHz TX",
+  "lua": "HM ES24TX Pro",
+  "radio": "sx128x",
+  "mesh": false,
+  "lowest": 25,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_busy\": 21, \"radio_dio1\": 4, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 5, \"radio_rst\": 14, \"radio_sck\": 18, \"radio_dcdc\": true, \"power_rxen\": 27, \"power_txen\": 26, \"power_lna_gain\": 12, \"power_min\": 1, \"power_high\": 6, \"power_max\": 6, \"power_default\": 2, \"power_control\": 0, \"power_values\": [-18, -15, -12, -7, -4, 2], \"led_rgb\": 15, \"led_rgb_isgrb\": true, \"use_backpack\": true, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 3, \"debug_backpack_tx\": 1, \"misc_fan_en\": 17}"
+ },
+ {
+  "id": "happymodel.tx_2400.es24slimpro",
+  "product": "HappyModel ES24 Slim Pro 2.4GHz TX",
+  "lua": "HM ES24 SlimPro",
+  "radio": "sx128x",
+  "mesh": false,
+  "lowest": 25,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_busy\": 21, \"radio_dio1\": 4, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 5, \"radio_rst\": 14, \"radio_sck\": 18, \"radio_dcdc\": true, \"power_rxen\": 27, \"power_txen\": 26, \"power_lna_gain\": 12, \"power_min\": 1, \"power_high\": 6, \"power_max\": 6, \"power_default\": 2, \"power_control\": 0, \"power_values\": [-18, -15, -12, -7, -4, 2], \"led_rgb\": 15, \"led_rgb_isgrb\": true, \"use_backpack\": true, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 3, \"debug_backpack_tx\": 1, \"misc_fan_en\": 17}"
+ },
+ {
+  "id": "happymodel.tx_900.es900",
+  "product": "HappyModel ES900 TX",
+  "lua": "HM ES900TX",
+  "radio": "sx127x",
+  "mesh": true,
+  "lowest": 10,
+  "layout": "{\"serial_rx\": 2, \"serial_tx\": 2, \"radio_dio0\": 26, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 5, \"radio_rst\": 14, \"radio_sck\": 18, \"power_apc2\": 25, \"power_rxen\": 13, \"power_txen\": 12, \"power_min\": 0, \"power_high\": 6, \"power_max\": 6, \"power_default\": 2, \"power_control\": 3, \"power_values\": [41, 60, 73, 90, 110, 132, 190], \"led_rgb\": 27, \"led_rgb_isgrb\": true, \"use_backpack\": true, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 3, \"debug_backpack_tx\": 1, \"misc_fan_en\": 17}"
+ },
+ {
+  "id": "hglrc.tx_2400.hermes",
+  "product": "HGLRC Hermes 2.4GHz TX",
+  "lua": "HGLRC Hermes",
+  "radio": "sx128x",
+  "mesh": false,
+  "lowest": 10,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_busy\": 21, \"radio_dio1\": 4, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 5, \"radio_rst\": 14, \"radio_sck\": 18, \"radio_dcdc\": true, \"power_rxen\": 27, \"power_txen\": 26, \"power_lna_gain\": 12, \"power_min\": 0, \"power_high\": 4, \"power_max\": 4, \"power_default\": 2, \"power_control\": 0, \"power_values\": [-18, -15, -11, -8, -4], \"use_backpack\": false, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 3, \"debug_backpack_tx\": 1}"
+ },
+ {
+  "id": "hglrc.tx_900.oled",
+  "product": "HGLRC OLED 900MHz TX",
+  "lua": "HGLRC OLED 900",
+  "radio": "sx127x",
+  "mesh": true,
+  "lowest": 100,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_dio0\": 4, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 26, \"radio_rst\": 14, \"radio_sck\": 2, \"radio_rfo_hf\": true, \"power_rxen\": 12, \"power_min\": 3, \"power_high\": 7, \"power_max\": 7, \"power_default\": 3, \"power_control\": 0, \"power_values\": [0, 2, 5, 9, 13], \"joystick\": 33, \"joystick_values\": [3276, 2072, 1377, 2730, 0, 4095], \"led_rgb\": 27, \"led_rgb_isgrb\": true, \"screen_sck\": 21, \"screen_sda\": 22, \"screen_type\": 1, \"screen_reversed\": 1, \"use_backpack\": true, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 16, \"debug_backpack_tx\": 17, \"backpack_boot\": 15, \"backpack_en\": 25, \"passthrough_baud\": 230400, \"misc_fan_pwm\": 32, \"misc_fan_speeds\": [95, 127, 191, 255, 255]}",
+  "logo": "hglrc.bin"
+ },
+ {
+  "id": "iflight.tx_2400.plain",
+  "product": "iFlight 2.4GHz TX",
+  "lua": "iFlight 2400TX",
+  "radio": "sx128x",
+  "mesh": false,
+  "lowest": 10,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_busy\": 25, \"radio_dio1\": 17, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 5, \"radio_rst\": 22, \"radio_sck\": 18, \"radio_dcdc\": true, \"power_rxen\": 21, \"power_txen\": 4, \"power_lna_gain\": 12, \"power_min\": 0, \"power_high\": 5, \"power_max\": 5, \"power_default\": 2, \"power_control\": 0, \"power_values\": [-18, -15, -13, -9, -4, 3], \"button\": 15, \"led_blue\": 26, \"led_green\": 27, \"led_red\": 14, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 3, \"debug_backpack_tx\": 1}"
+ },
+ {
+  "id": "iflight.tx_2400.v2",
+  "product": "iFlight 2.4GHz TX V2",
+  "lua": "iFlight 2400TX",
+  "radio": "sx128x",
+  "mesh": false,
+  "lowest": 10,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_busy\": 25, \"radio_dio1\": 26, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 5, \"radio_rst\": 22, \"radio_sck\": 18, \"radio_dcdc\": true, \"ant_ctrl\": 2, \"power_rxen\": 21, \"power_txen\": 4, \"power_lna_gain\": 12, \"power_min\": 0, \"power_high\": 5, \"power_max\": 5, \"power_default\": 2, \"power_control\": 0, \"power_values\": [-18, -15, -13, -9, -4, 3], \"use_backpack\": true, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 9, \"debug_backpack_tx\": 10, \"backpack_boot\": 15, \"backpack_en\": 27, \"passthrough_baud\": 230400, \"misc_fan_en\": 32}"
+ },
+ {
+  "id": "iflight.tx_900.plain",
+  "product": "iFlight 900MHz TX",
+  "lua": "iFlight 900TX",
+  "radio": "sx127x",
+  "mesh": true,
+  "lowest": 100,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_dio0\": 17, \"radio_dio1\": 16, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 5, \"radio_rst\": 22, \"radio_sck\": 18, \"radio_rfo_hf\": true, \"power_rxen\": 21, \"power_txen\": 4, \"power_min\": 3, \"power_high\": 6, \"power_max\": 6, \"power_default\": 3, \"power_control\": 0, \"power_values\": [0, 4, 7, 11], \"button\": 15, \"led_blue\": 26, \"led_green\": 27, \"led_red\": 14, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 3, \"debug_backpack_tx\": 1}"
+ },
+ {
+  "id": "iflight.tx_900.v2",
+  "product": "iFlight 900MHz TX V2",
+  "lua": "iFlight 900TX",
+  "radio": "sx127x",
+  "mesh": true,
+  "lowest": 100,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_dio0\": 26, \"radio_dio1\": 25, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 5, \"radio_rst\": 22, \"radio_sck\": 18, \"radio_rfo_hf\": true, \"power_rxen\": 21, \"power_txen\": 4, \"power_min\": 3, \"power_high\": 6, \"power_max\": 6, \"power_default\": 3, \"power_control\": 0, \"power_values\": [0, 4, 7, 11], \"use_backpack\": true, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 9, \"debug_backpack_tx\": 10, \"backpack_boot\": 15, \"backpack_en\": 27, \"passthrough_baud\": 230400, \"misc_fan_en\": 32}"
+ },
+ {
+  "id": "jumper.tx_2400.nano",
+  "product": "Jumper AION Nano 2.4GHz TX",
+  "lua": "AION 2G4NANO TX",
+  "radio": "sx128x",
+  "mesh": false,
+  "lowest": 10,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_busy\": 21, \"radio_dio1\": 4, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 5, \"radio_rst\": 14, \"radio_sck\": 18, \"radio_dcdc\": true, \"power_rxen\": 27, \"power_txen\": 26, \"power_lna_gain\": 12, \"power_min\": 0, \"power_high\": 5, \"power_max\": 5, \"power_default\": 2, \"power_control\": 0, \"power_values\": [-18, -15, -11, -8, -4, 3], \"joystick\": 35, \"joystick_values\": [870, 600, 230, 70, 0, 4095], \"led_rgb\": 15, \"led_rgb_isgrb\": true, \"screen_sck\": 33, \"screen_sda\": 32, \"screen_type\": 1, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 3, \"debug_backpack_tx\": 1}",
+  "logo": "jumper.bin"
+ },
+ {
+  "id": "namimnorc.tx_2400.flash",
+  "product": "NamimnoRC Flash OLED 2.4GHz TX",
+  "lua": "NM Flash OLED",
+  "radio": "sx128x",
+  "mesh": false,
+  "lowest": 25,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_busy\": 22, \"radio_dio1\": 17, \"radio_dio2\": 16, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 5, \"radio_rst\": 21, \"radio_sck\": 18, \"power_enable\": 25, \"power_rxen\": 32, \"power_txen\": 33, \"power_lna_gain\": 12, \"power_min\": 1, \"power_high\": 6, \"power_max\": 6, \"power_default\": 2, \"power_control\": 0, \"power_values\": [-18, -13, -10, -5, -2, 3], \"joystick\": 35, \"joystick_values\": [1850, 900, 490, 1427, 0, 2978], \"led_rgb\": 4, \"led_rgb_isgrb\": true, \"screen_cs\": 12, \"screen_dc\": 26, \"screen_mosi\": 15, \"screen_rst\": 27, \"screen_sck\": 14, \"screen_type\": 2, \"use_backpack\": true, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 3, \"debug_backpack_tx\": 1, \"misc_fan_en\": 2}",
+  "logo": "namimno.bin"
+ },
+ {
+  "id": "namimnorc.tx_900.voyager",
+  "product": "NamimnoRC Voyager OLED 900MHz TX",
+  "lua": "NM Voyager OLED",
+  "radio": "sx127x",
+  "mesh": true,
+  "lowest": 25,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_dio0\": 17, \"radio_dio1\": 16, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 5, \"radio_rst\": 21, \"radio_sck\": 18, \"power_apc2\": 25, \"power_rxen\": 33, \"power_min\": 1, \"power_high\": 7, \"power_max\": 7, \"power_default\": 2, \"power_control\": 3, \"power_values\": [57, 67, 76, 90, 112, 132, 167, 201], \"joystick\": 35, \"joystick_values\": [1850, 900, 490, 1427, 0, 2978], \"led_rgb\": 4, \"led_rgb_isgrb\": true, \"screen_cs\": 12, \"screen_dc\": 26, \"screen_mosi\": 15, \"screen_rst\": 27, \"screen_sck\": 14, \"screen_type\": 2, \"use_backpack\": true, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 3, \"debug_backpack_tx\": 1}",
+  "logo": "namimno.bin"
+ },
+ {
+  "id": "quadkopters.tx_2400.jr",
+  "product": "QuadKopters JR 2.4GHz TX",
+  "lua": "QuadKopters 2G4",
+  "radio": "sx128x",
+  "mesh": false,
+  "lowest": 10,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_busy\": 21, \"radio_dio1\": 4, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 5, \"radio_rst\": 14, \"radio_sck\": 18, \"power_rxen\": 27, \"power_txen\": 26, \"power_lna_gain\": 12, \"power_min\": 0, \"power_high\": 4, \"power_max\": 4, \"power_default\": 2, \"power_control\": 0, \"power_values\": [-15, -11, -8, -5, 0], \"led_rgb\": 15, \"use_backpack\": true, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 3, \"debug_backpack_tx\": 1}"
+ },
+ {
+  "id": "quadkopters.tx_2400.slim",
+  "product": "QuadKopters Slim 2.4GHz TX",
+  "lua": "QuadKopters 2G4",
+  "radio": "sx128x",
+  "mesh": false,
+  "lowest": 10,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_busy\": 21, \"radio_dio1\": 4, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 5, \"radio_rst\": 14, \"radio_sck\": 18, \"power_rxen\": 27, \"power_txen\": 26, \"power_lna_gain\": 12, \"power_min\": 0, \"power_high\": 4, \"power_max\": 4, \"power_default\": 2, \"power_control\": 0, \"power_values\": [-15, -11, -8, -5, 0], \"led_rgb\": 15, \"use_backpack\": true, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 3, \"debug_backpack_tx\": 1}"
+ },
+ {
+  "id": "radiomaster.tx_900.bandit",
+  "product": "RadioMaster Bandit 900MHz TX",
+  "lua": "RM Bandit",
+  "radio": "sx127x",
+  "mesh": true,
+  "lowest": 100,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_dio0\": 22, \"radio_dio1\": 21, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 4, \"radio_rst\": 5, \"radio_sck\": 18, \"radio_dcdc\": true, \"radio_rfo_hf\": true, \"power_txen\": 33, \"power_min\": 3, \"power_high\": 6, \"power_max\": 6, \"power_default\": 3, \"power_control\": 3, \"power_values\": [165, 155, 142, 110], \"power_values2\": [2, 6, 9, 10], \"power_apc2\": 26, \"use_backpack\": true, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 16, \"debug_backpack_tx\": 17, \"backpack_boot\": 32, \"backpack_en\": 25, \"passthrough_baud\": 230400, \"led_rgb\": 15, \"led_rgb_isgrb\": true, \"ledidx_rgb_status\": [2, 3, 4, 5], \"misc_fan_pwm\": 2, \"misc_fan_tacho\": 27, \"misc_fan_speeds\": [47, 63, 95, 127, 191, 255, 255], \"i2c_scl\": 12, \"i2c_sda\": 14, \"screen_type\": 1, \"screen_sck\": 12, \"screen_sda\": 14, \"joystick\": 39, \"joystick_values\": [3227, 0, 1961, 2668, 1290, 4095], \"button\": 34, \"button_led_index\": 0, \"button2\": 35, \"button2_led_index\": 1}",
+  "logo": "radiomaster.bin"
+ },
+ {
+  "id": "radiomaster.tx_900.bandit-micro",
+  "product": "RadioMaster Bandit Micro 900MHz TX",
+  "lua": "RM Bandit Micro",
+  "radio": "sx127x",
+  "mesh": true,
+  "lowest": 100,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_dio0\": 22, \"radio_dio1\": 21, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 4, \"radio_rst\": 5, \"radio_sck\": 18, \"radio_dcdc\": true, \"radio_rfo_hf\": true, \"power_txen\": 33, \"power_apc2\": 26, \"power_min\": 3, \"power_high\": 6, \"power_max\": 6, \"power_default\": 3, \"power_control\": 3, \"power_values\": [168, 148, 128, 90], \"power_values2\": [2, 6, 9, 12], \"use_backpack\": true, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 16, \"debug_backpack_tx\": 17, \"backpack_boot\": 32, \"backpack_en\": 25, \"passthrough_baud\": 230400, \"led_red\": 15, \"led_red_invert\": true, \"misc_fan_en\": 2, \"screen_type\": 1, \"screen_sck\": 12, \"screen_sda\": 14, \"screen_reversed\": true, \"joystick\": 39, \"joystick_values\": [3227, 0, 1961, 2668, 1290, 4095]}",
+  "logo": "radiomaster.bin"
+ },
+ {
+  "id": "radiomaster.tx_900.bandit-nano",
+  "product": "RadioMaster Bandit Nano 900MHz TX",
+  "lua": "RM Bandit Nano",
+  "radio": "sx127x",
+  "mesh": true,
+  "lowest": 100,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_dio0\": 22, \"radio_dio1\": 21, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 4, \"radio_rst\": 5, \"radio_sck\": 18, \"radio_dcdc\": true, \"radio_rfo_hf\": true, \"power_txen\": 33, \"power_apc2\": 26, \"power_min\": 3, \"power_high\": 6, \"power_max\": 6, \"power_default\": 3, \"power_control\": 3, \"power_values\": [168, 148, 128, 90], \"power_values2\": [2, 6, 9, 12], \"use_backpack\": true, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 16, \"debug_backpack_tx\": 17, \"backpack_boot\": 32, \"backpack_en\": 25, \"passthrough_baud\": 230400, \"led_red\": 15, \"led_red_invert\": true, \"misc_fan_en\": 2, \"screen_type\": 1, \"screen_sck\": 12, \"screen_sda\": 14, \"screen_reversed\": true, \"joystick\": 39, \"joystick_values\": [3227, 0, 1961, 2668, 1290, 4095]}",
+  "logo": "radiomaster.bin"
+ },
+ {
+  "id": "radiomaster.tx_dual.nomad",
+  "product": "RadioMaster Nomad 2.4/900 TX",
+  "lua": "RM Nomad X-Band",
+  "radio": "lr1121",
+  "mesh": true,
+  "lowest": 10,
+  "layout": "{\"serial_rx\": 4, \"serial_tx\": 4, \"radio_miso\": 33, \"radio_mosi\": 32, \"radio_sck\": 25, \"radio_busy\": 36, \"radio_dio1\": 37, \"radio_nss\": 27, \"radio_rst\": 15, \"radio_busy_2\": 39, \"radio_dio1_2\": 34, \"radio_nss_2\": 13, \"radio_rst_2\": 21, \"radio_dcdc\": true, \"radio_rfo_hf\": true, \"power_apc2\": 26, \"power_min\": 0, \"power_high\": 6, \"power_max\": 6, \"power_default\": 3, \"power_control\": 3, \"power_values\": [120, 120, 120, 120, 120, 120, 95], \"power_values2\": [-17, -16, -14, -11, -7, -3, 5], \"power_values_dual\": [-18, -14, -8, -6, -2, 3, 5], \"power_lna_gain\": 12, \"led_rgb\": 22, \"led_rgb_isgrb\": true, \"ledidx_rgb_status\": [0, 1], \"ledidx_rgb_boot\": [0, 1], \"button\": 14, \"button2\": 12, \"use_backpack\": true, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 18, \"debug_backpack_tx\": 5, \"backpack_boot\": 23, \"backpack_en\": 19, \"passthrough_baud\": 230400, \"misc_fan_en\": 2}"
+ },
+ {
+  "id": "radiomaster.tx_2400.ranger",
+  "product": "RadioMaster Ranger 2.4GHz TX",
+  "lua": "RM Ranger",
+  "radio": "sx128x",
+  "mesh": false,
+  "lowest": 25,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_busy\": 22, \"radio_dio1\": 21, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 4, \"radio_rst\": 5, \"radio_sck\": 18, \"radio_dcdc\": true, \"power_rxen\": 32, \"power_txen\": 33, \"power_min\": 1, \"power_high\": 6, \"power_max\": 6, \"power_default\": 2, \"power_control\": 0, \"power_values\": [-18, -15, -12, -8, -5, -2, 0], \"power_lna_gain\": 12, \"use_backpack\": true, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 16, \"debug_backpack_tx\": 17, \"backpack_boot\": 26, \"backpack_en\": 25, \"passthrough_baud\": 230400, \"led_rgb\": 15, \"led_rgb_isgrb\": true, \"ledidx_rgb_status\": [2, 3, 4, 5], \"misc_fan_pwm\": 2, \"misc_fan_tacho\": 27, \"misc_fan_speeds\": [47, 63, 95, 127, 191, 255, 255], \"i2c_scl\": 12, \"i2c_sda\": 14, \"screen_type\": 1, \"screen_sck\": 12, \"screen_sda\": 14, \"joystick\": 39, \"joystick_values\": [3227, 0, 1961, 2668, 1290, 4095], \"button\": 34, \"button_led_index\": 0, \"button2\": 35, \"button2_led_index\": 1}",
+  "logo": "radiomaster.bin"
+ },
+ {
+  "id": "radiomaster.tx_2400.ranger-micro",
+  "product": "RadioMaster Ranger Micro 2.4GHz TX",
+  "lua": "RM Ranger Micro",
+  "radio": "sx128x",
+  "mesh": false,
+  "lowest": 25,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_busy\": 22, \"radio_dio1\": 21, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 4, \"radio_rst\": 5, \"radio_sck\": 18, \"radio_dcdc\": true, \"power_rxen\": 32, \"power_txen\": 33, \"power_min\": 1, \"power_high\": 6, \"power_max\": 6, \"power_default\": 2, \"power_control\": 0, \"power_values\": [-17, -15, -12, -7, -4, 2], \"power_lna_gain\": 12, \"led_rgb\": 15, \"led_rgb_isgrb\": true, \"use_backpack\": true, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 16, \"debug_backpack_tx\": 17, \"backpack_boot\": 26, \"backpack_en\": 25, \"passthrough_baud\": 230400, \"misc_fan_en\": 27}"
+ },
+ {
+  "id": "radiomaster.tx_2400.ranger-nano",
+  "product": "RadioMaster Ranger Nano 2.4GHz TX",
+  "lua": "RM Ranger Nano",
+  "radio": "sx128x",
+  "mesh": false,
+  "lowest": 25,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_busy\": 22, \"radio_dio1\": 21, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 4, \"radio_rst\": 5, \"radio_sck\": 18, \"radio_dcdc\": true, \"power_rxen\": 32, \"power_txen\": 33, \"power_min\": 1, \"power_high\": 6, \"power_max\": 6, \"power_default\": 2, \"power_control\": 0, \"power_values\": [-18, -15, -12, -8, -5, 0], \"power_lna_gain\": 12, \"led_rgb\": 15, \"led_rgb_isgrb\": true, \"use_backpack\": true, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 16, \"debug_backpack_tx\": 17, \"backpack_boot\": 26, \"backpack_en\": 25, \"passthrough_baud\": 230400, \"misc_fan_en\": 27}"
+ },
+ {
+  "id": "vantac.tx_2400.lite",
+  "product": "Vantac Lite 2.4GHz TX",
+  "lua": "Vantac Lite 2G4",
+  "radio": "sx128x",
+  "mesh": false,
+  "lowest": 10,
+  "layout": "{\"serial_rx\": 13, \"serial_tx\": 13, \"radio_busy\": 21, \"radio_dio1\": 4, \"radio_miso\": 19, \"radio_mosi\": 23, \"radio_nss\": 5, \"radio_rst\": 14, \"radio_sck\": 18, \"power_rxen\": 27, \"power_txen\": 26, \"power_lna_gain\": 12, \"power_min\": 0, \"power_high\": 5, \"power_max\": 5, \"power_default\": 2, \"power_control\": 0, \"power_values\": [-17, -14, -11, -7, -1, 2], \"led_rgb\": 33, \"led_rgb_isgrb\": true, \"debug_backpack_baud\": 460800, \"debug_backpack_rx\": 3, \"debug_backpack_tx\": 1}"
+ }
+]

@@ -14,34 +14,124 @@
     "sha256": "d9ace63633556cb577777954290bcb50ab38bc1c81f00471fdd8f641bba2eb09",
     "source": "3f0876a"
   },
-  "bayck-mesh-test.bin": {
-    "size": 1854192,
-    "sha256": "3d74d3da8e278d3f7a07ee0487d385e528da296e506111d4cdf38b33649c3fdd",
-    "source": "9463314"
+  "elrs-3.6.4-lr1121-test.bin": {
+    "size": 1854256,
+    "sha256": "22306e0942dd1cd153b3302972e660997d64b19fb4984daa75112a0602c8c0c7",
+    "source": "b7d9e73"
   },
-  "bayck-mesh.bin": {
-    "size": 1846080,
-    "sha256": "4d2e4a7d2ac8e73f8c1efd4d51015dd8a2b0b7eb76a0a1a6aa43fe96974005d7",
-    "source": "9463314"
+  "elrs-3.6.4-lr1121-mesh.bin": {
+    "size": 1846192,
+    "sha256": "a87071f1f60cc0e9ee345342dc8c2a1fa582bd3c556cdcd8a104c26a8bc2c24e",
+    "source": "b7d9e73"
   },
-  "layout-bayck-nano.bin": {
-    "size": 2704,
-    "sha256": "10d4f10dd771df6823b07ac52af730f4304b3982a0649a4fa66c0f2536a27649",
-    "source": "9463314"
+  "elrs-3.6.4-lr1121-standard.bin": {
+    "size": 1651088,
+    "sha256": "7c6744b7c78afbbbf56813401ae98f4bb4d240ccde7e0b2569208c1db2b5abd6",
+    "source": "b7d9e73"
   },
-  "layout-bayck-nano-gemini.bin": {
-    "size": 2704,
-    "sha256": "c439517d0737fe7515889cd0de359e66f87db62eaa7914c87517b0a3f901e151",
-    "source": "9463314"
+  "elrs-3.6.4-sx127x-test.bin": {
+    "size": 1771504,
+    "sha256": "368f48c2b612b9d236843b09ee10f7e5ed7db9d383b85819d617db968558c42b",
+    "source": "b7d9e73"
   },
-  "layout-bayck-micro-gemini.bin": {
-    "size": 2704,
-    "sha256": "1e7b7ea51162d047d0dd601483c76dd96255f5bda00e8d71a4b9260bf0ec472d",
-    "source": "9463314"
+  "elrs-3.6.4-sx127x-mesh.bin": {
+    "size": 1763728,
+    "sha256": "d2037bcc407fe2e3d0c0f13b2529d8df77f168bfbfcbf6952d7254db2a0b5bd4",
+    "source": "b7d9e73"
   },
-  "bayck-standard.bin": {
-    "size": 1651184,
-    "sha256": "e07f86488c28834dff241c3dce5745b04c57ea2516d913f96fe1f04e8571ec17",
-    "source": "9463314"
+  "elrs-3.6.4-sx127x-standard.bin": {
+    "size": 1571360,
+    "sha256": "89d78ac82022228647a1b40471131a9bea68ceca9df2219a1b8e48829e61f6c9",
+    "source": "b7d9e73"
+  },
+  "elrs-3.6.4-sx128x-standard.bin": {
+    "size": 1572128,
+    "sha256": "6fe7ea9ebd8fe578c95342d2002fe392921718245d729c2d3cc422d9d917a434",
+    "source": "b7d9e73"
+  },
+  "elrs-4.1.0-lr1121-test.bin": {
+    "size": 1901008,
+    "sha256": "50e22c3aca427f2eeca27954c7f1f1fc39a23f907bf961c76e483d7079931eea",
+    "source": "b7d9e73"
+  },
+  "elrs-4.1.0-lr1121-mesh.bin": {
+    "size": 1892784,
+    "sha256": "96e143b67641c342e68b72d0940a4782a42e80b79e45ef2571695768ee988021",
+    "source": "b7d9e73"
+  },
+  "elrs-4.1.0-lr1121-standard.bin": {
+    "size": 1698400,
+    "sha256": "151097690f31ed863105a6d230cc07952837581b81f96a7af38be6ff0013bfa8",
+    "source": "b7d9e73"
+  },
+  "elrs-4.1.0-sx127x-test.bin": {
+    "size": 1822128,
+    "sha256": "dead280102ac75b234118039ad91f01c1281d874c330f3fd7dd61e54a790f56e",
+    "source": "b7d9e73"
+  },
+  "elrs-4.1.0-sx127x-mesh.bin": {
+    "size": 1814368,
+    "sha256": "748cb448e173a53c2f4fff2dae84fedbac482423cd5085cfad2d223e35c2298d",
+    "source": "b7d9e73"
+  },
+  "elrs-4.1.0-sx127x-standard.bin": {
+    "size": 1622608,
+    "sha256": "0aa8438c957fd085c0d8bdcffd8e25294f0933f4fd5930a2a756145e4e07f7c1",
+    "source": "b7d9e73"
+  },
+  "elrs-4.1.0-sx128x-standard.bin": {
+    "size": 1623584,
+    "sha256": "13b56957f67e8c97bd63f71f25ba1ad163485a4536f73faf16bd2e5f31a94a27",
+    "source": "b7d9e73"
+  },
+  "modules.json": {
+    "size": 44827,
+    "sha256": "ab6f6862ae538f165d3b908f77094310aeb09525390eef3b63c10f4dea155292",
+    "source": "b7d9e73"
+  },
+  "axis_tft.bin": {
+    "size": 16960,
+    "sha256": "fdec319fa91d7ede5cf697e8a5a2eb5b93bcd501fb0cf1c509f206158fa38e88",
+    "source": "b7d9e73"
+  },
+  "betafpv.bin": {
+    "size": 1024,
+    "sha256": "b471e7b1fbbe0eb8b999cf9701e92e4df05f19b7990aad34bc7df427d72e5032",
+    "source": "b7d9e73"
+  },
+  "dakefpv_tft.bin": {
+    "size": 16960,
+    "sha256": "25d4ae473ec4e605150ecc55769d92c7051d5147b01b13c39bcc6904bdb64273",
+    "source": "b7d9e73"
+  },
+  "elrs64.bin": {
+    "size": 1024,
+    "sha256": "006deb5db609232a19861a24528e32d1d60124bb418f213ee5ad4b0d0efd7a4d",
+    "source": "b7d9e73"
+  },
+  "emax.bin": {
+    "size": 1024,
+    "sha256": "471008297dbe31b348b02655c8906c34cdcf0fdc09967205f2b5770bc7a4b3e5",
+    "source": "b7d9e73"
+  },
+  "hglrc.bin": {
+    "size": 1024,
+    "sha256": "8457255fc9382d6056be4b9d6cc4ef3fd963d4b1224a4e44b669eae5f12eb9a8",
+    "source": "b7d9e73"
+  },
+  "jumper.bin": {
+    "size": 1024,
+    "sha256": "dcc23878316c0987da485b0f052effb08adbf78de65b0f40676db0ab42d7d5a2",
+    "source": "b7d9e73"
+  },
+  "namimno.bin": {
+    "size": 1024,
+    "sha256": "63324b80cc9a320150392b8bd2df0b10c6b34d14240e479fb8fb27eab0850f25",
+    "source": "b7d9e73"
+  },
+  "radiomaster.bin": {
+    "size": 1024,
+    "sha256": "c0df3680d087f30326af2ce694f4f6283b189fca5e65fb10a8e6c460399bbd60",
+    "source": "b7d9e73"
   }
 }

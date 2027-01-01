@@ -2,14 +2,19 @@ import { ESPLoader, Transport } from "./vendor/esptool.js";
 import * as img from "./image.js";
 
 const $ = id => document.getElementById(id);
-// Firmware by board. `layout` is the board's own names and pins, written over the ones in a shared image.
-const BOARDS = {
-  nomad: { name: "RadioMaster Nomad", images: { test: "nomad-mesh-10mW-test.bin", mesh: "nomad-mesh.bin", standard: "nomad-standard.bin" } },
+const ELRS = { 3: "3.6.4", 4: "4.1.0" };
+const NOMAD = "radiomaster.tx_dual.nomad"; // the only module tested so far, and only on 3.6.4
+const NOMAD_IMAGES = { test: "nomad-mesh-10mW-test.bin", mesh: "nomad-mesh.bin", standard: "nomad-standard.bin" };
+let modules = [], manifest = {};
+const name = m => m.product.replace(/ TX( V\d)?$/, "$1");
+const byId = id => modules.find(m => m.id === id);
+const byProduct = product => modules.find(m => m.product === product) || (/nomad/i.test(product) ? byId(NOMAD) : undefined);
+const choice = () => {
+  const board = byId($("board").value), elrs = document.querySelector("[name=elrs]:checked")?.value;
+  const kind = board?.mesh === false ? "standard" : document.querySelector("[name=image]:checked").value;
+  const tested = board?.id === NOMAD && elrs === "3";
+  return { board, elrs, kind, tested, file: tested ? NOMAD_IMAGES[kind] : `elrs-${ELRS[elrs]}-${board?.radio}-${kind}.bin` };
 };
-for (const [id, name] of [["nano", "Nano"], ["nano-gemini", "Nano Gemini"], ["micro-gemini", "Micro Gemini"]])
-  BOARDS[`bayck-${id}`] = { name: `BAYCKRC 900/2400 Dual Band 1W ${name}`, untested: true, layout: `layout-bayck-${id}.bin`,
-    images: { test: "bayck-mesh-test.bin", mesh: "bayck-mesh.bin", standard: "bayck-standard.bin" } };
-const boardOf = product => /nomad/i.test(product) ? "nomad" : Object.keys(BOARDS).find(id => `${BOARDS[id].name} TX` === product);
 
 let loader, transport, module, busy = false;
 
@@ -26,10 +31,19 @@ function refresh() {
   $("step-backup").disabled = $("step-choose").disabled = $("step-restore").disabled = !ready;
   const phrase = $("bind-phrase").checked;
   $("phrase").disabled = !phrase;
-  const board = BOARDS[$("board").value];
-  document.querySelectorAll("[data-for]").forEach(el => { el.hidden = !board || (el.dataset.for === "untested") !== !!board.untested; });
-  $("flash").disabled = !ready || !board || (phrase && $("phrase").value.trim().length < 6)
-    || (!module.product && !$("is-board").checked) || (board.untested && !$("accept-untested").checked);
+  const { board, elrs, tested } = choice(), untested = !!board && !!elrs && !tested;
+  $("untested").hidden = !untested;
+  $("over-limit").hidden = !board?.mesh || board.lowest <= 25;
+  if (board) $("over-limit").textContent = `Mesh mode may transmit at more than 25 mW, because this module's lowest calibrated level is ${board.lowest} mW. Measure it before using it on air.`;
+  document.querySelectorAll(".mesh-only").forEach(el => { el.hidden = board?.mesh === false; });
+  $("no-mesh").hidden = board?.mesh !== false;
+  if (board?.mesh === false) $("image-standard").checked = true;
+  $("region").hidden = board?.radio === "sx128x";
+  const low = Math.max(10, board?.lowest || 10);
+  $("note-test").textContent = `Limited to ${low} mW in ExpressLRS, and to ${low > 25 ? "the lowest setting" : `${low} mW`} in mesh mode. Start here and check your setup on the bench.`;
+  $("note-mesh").textContent = `Normal ExpressLRS power levels. Mesh mode ${low > 25 ? "uses the lowest setting" : "is limited to 25 mW"}.`;
+  $("flash").disabled = !ready || !board || !elrs || (phrase && $("phrase").value.trim().length < 6)
+    || (!module.product && !$("is-board").checked) || (untested && !$("accept-untested").checked);
   $("restore").disabled = !ready || !$("restore-file").files.length;
 }
 
@@ -73,11 +87,11 @@ async function connect() {
   if (loader.chip.CHIP_NAME !== "ESP32" || size !== "4MB") fail("This is not a supported module: it needs an ESP32 with 4 MB of flash. Nothing was changed.");
   say("Reading the module's settings…");
   if (await img.sha256(await read(img.PARTITIONS, img.PARTITIONS_LEN)) !== img.PARTITIONS_SHA)
-    fail("This module's memory layout is not the one ExpressLRS 3.x uses. Nothing was changed.");
+    fail("This module's memory layout is not the one ExpressLRS uses. Nothing was changed.");
   const slot = img.activeSlot(await read(img.OTADATA, 0x2000)), base = img.APP[slot];
   const names = await img.namesOffset((o, n) => read(base + o, n));
   let { product, options } = names === null ? {} : img.parseTrailer(await read(base + names, img.NAMES_LEN + img.OPT_LEN));
-  if (product && !boardOf(product)) fail(`This module reports itself as "${product}", which is not supported. Nothing was changed.`);
+  if (product && !byProduct(product)) fail(`This module reports itself as "${product}", which is not in the list of supported modules. Nothing was changed.`);
   let conflict = false;
   if (options) ({ options, conflict } = img.mergeSaved(options, await read(img.SPIFFS, img.SPIFFS_LEN)));
   show({ slot, product, options, conflict });
@@ -94,8 +108,10 @@ function show(found) {
   $("bind-keep").disabled = conflict;
   $(conflict ? "bind-phrase" : "bind-keep").checked = true;
   $("domain").value = [0, 1, 2, 3].includes(options?.domain) ? options.domain : 1;
-  $("board").value = product ? boardOf(product) : "";
+  $("board").value = product ? byProduct(product).id : "";
   $("board").disabled = !!product;
+  document.querySelectorAll("[name=elrs]").forEach(el => { el.checked = false; });
+  $("image-test").checked = true;
   $("is-board").checked = $("accept-untested").checked = false;
   $("board-check").hidden = !!product;
   say("Connected. Save a backup before you flash.", "good");
@@ -125,22 +141,19 @@ async function fetchBytes(name) {
 }
 
 async function flash() {
-  const board = BOARDS[$("board").value], kind = document.querySelector("[name=image]:checked").value;
+  const { board, kind, file } = choice();
   say("Downloading the firmware…");
-  const manifest = JSON.parse(new TextDecoder().decode(await fetchBytes("manifest.json")));
   const fetchChecked = async name => {
     const data = await fetchBytes(name);
-    if (await img.sha256(data) !== manifest[name]?.sha256) fail("The firmware download was damaged. Nothing was changed. Please try again.");
+    if (await img.sha256(data) !== manifest[name]?.sha256) fail("The firmware download was damaged. Nothing was changed. Reload the page and try again.");
     return data;
   };
-  const image = await fetchChecked(board.images[kind]), layout = board.layout ? await fetchChecked(board.layout) : null;
+  const image = await fetchChecked(file), logo = board.logo ? await fetchChecked(board.logo) : null;
   const boot = module.slot ? await fetchBytes("boot_app0.bin") : null;
   const changes = { ...(module.options || {}) };
   if ($("bind-phrase").checked) changes.uid = img.phraseToUid($("phrase").value.trim());
-  changes.domain = Number($("domain").value);
-  const data = await img.withOptions(image, changes, layout);
-  if (boardOf(img.parseTrailer(data.subarray(await img.namesOffset(async (o, n) => data.subarray(o, o + n)))).product) !== $("board").value)
-    fail("The firmware does not match the module. Nothing was changed.");
+  changes.domain = board.radio === "sx128x" ? 0 : Number($("domain").value); // 2.4 GHz images have a single region
+  const data = await img.buildImage(image, board, logo, changes);
   say("Writing the firmware. Do not unplug the module…");
   await write(data, img.APP[0]); // esptool-js compares MD5 afterwards
   if (boot) await write(boot, img.OTADATA); // start the slot just written, only once it has been verified
@@ -172,3 +185,28 @@ document.querySelectorAll("input,select").forEach(el => el.addEventListener("inp
 addEventListener("beforeunload", e => { if (busy) e.preventDefault(); });
 if (!("serial" in navigator)) { $("unsupported").hidden = false; $("antennas").disabled = true; }
 refresh();
+
+// The module list, which also fills the table and the menu
+(async () => {
+  const text = d => new TextDecoder().decode(d), option = (m, group) => group.append(new Option(name(m), m.id));
+  manifest = JSON.parse(text(await fetchBytes("manifest.json")));
+  const list = await fetchBytes("modules.json");
+  if (await img.sha256(list) !== manifest["modules.json"].sha256) throw new Error("modules.json does not match");
+  modules = JSON.parse(text(list));
+  for (const [mesh, label] of [[true, "With mesh mode"], [false, "ExpressLRS only"]]) {
+    const group = Object.assign(document.createElement("optgroup"), { label });
+    for (const m of modules.filter(m => m.mesh === mesh)) {
+      option(m, group);
+      const row = $(mesh ? "list-mesh" : "list-plain").insertRow();
+      row.insertCell().textContent = name(m);
+      for (const v of [3, 4]) {
+        const ok = m.id === NOMAD && v === 3;
+        Object.assign(row.insertCell(), { textContent: ok ? "Bench-tested" : "Not tested on hardware", className: ok ? "" : "no" });
+      }
+    }
+    $("board").append(group);
+  }
+  $("count-plain").textContent = modules.filter(m => !m.mesh).length;
+  $("antennas").disabled = !("serial" in navigator);
+  refresh();
+})().catch(e => { log(String(e)); say("The module list could not be loaded. Reload the page.", "bad"); });

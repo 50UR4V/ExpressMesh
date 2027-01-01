@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flash your module - ExpressMesh</title>
-<meta name="description" content="Install ExpressMesh on a RadioMaster Nomad or BAYCKRC dual-band module from your browser, with a backup and your binding kept.">
+<meta name="description" content="Install ExpressMesh or ExpressLRS 3.6.4 or 4.1.0 on ESP32 transmitter modules from your browser, with a backup and your binding kept.">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Saira+Semi+Condensed:wght@600;700&display=swap">
@@ -26,7 +26,7 @@ label.opt span{grid-column:2;color:var(--soft)}label.opt b{font-weight:600}
 .group{display:grid;gap:14px;margin:0;padding:0;border:0}.group legend,.group>label.head{font-weight:600;font-size:19px;padding:0;margin-bottom:10px}
 select,input[type=text]{font:inherit;color:inherit;padding:11px 12px;border:1px solid #8a8f9b;border-radius:10px;background:#fff;width:min(420px,100%)}select:disabled,input:disabled{border-color:var(--line)}
 dl{display:grid;grid-template-columns:auto 1fr;gap:6px 24px;margin:0}dt{color:var(--soft)}dd{margin:0;font-weight:600}
-.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}th{text-align:left;color:var(--soft);font-weight:600}th,td{padding:11px 16px 11px 0;border-top:1px solid var(--line);vertical-align:top}thead th{border:0}td:first-child{font-weight:600}td:nth-child(2){font-weight:600}.no{color:#b33300}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}th{text-align:left;color:var(--soft);font-weight:600}th,td{padding:11px 16px 11px 0;border-top:1px solid var(--line);vertical-align:top}thead th{border:0}td:first-child{font-weight:600}td:nth-child(n+2){font-weight:600}.no{color:#b33300}
 .warn{background:#fff0e9;border-radius:10px;padding:16px 18px;max-width:none}
 #bottom{position:sticky;bottom:0;background:var(--ink);color:#fff}#bottom .in{padding-block:16px;display:grid;gap:10px}#status{max-width:none;font-weight:600}#status.bad{color:#ffb499}#status.good{color:#a9e6b5}
 progress{width:100%;height:10px;accent-color:var(--orange)}
@@ -39,16 +39,14 @@ footer{padding-block:32px 48px;font-size:15px;display:grid;gap:12px}
 <main class="in">
 <section id="unsupported" hidden><p class="warn"><b>This browser cannot use USB serial ports.</b> Open this page in Chrome or Edge on a Mac, Windows or Linux computer.</p></section>
 <section><h2>Available firmware</h2>
-<div class="scroll"><table><thead><tr><th>Module<th>Status<th>Firmware</thead><tbody>
-<tr><td>RadioMaster Nomad<td>Bench-tested<td>10 mW test, standard power, ExpressLRS only
-<tr><td>BAYCKRC 900/2400 Dual Band 1W Nano<td class="no">Not tested on hardware<td>Low-power test, standard power, ExpressLRS only
-<tr><td>BAYCKRC 900/2400 Dual Band 1W Nano Gemini<td class="no">Not tested on hardware<td>Low-power test, standard power, ExpressLRS only
-<tr><td>BAYCKRC 900/2400 Dual Band 1W Micro Gemini<td class="no">Not tested on hardware<td>Low-power test, standard power, ExpressLRS only
-</tbody></table></div>
-<p>No other module is supported. All of these are based on ExpressLRS 3.6.4, for receivers on ExpressLRS 3.x.</p></section>
+<p>Every module is offered with <b>ExpressLRS 3.6.4</b> or <b>4.1.0</b>, the latest stable releases of each series. Only the Nomad on 3.6.4 has been tested on real hardware.</p>
+<div class="scroll"><table><thead><tr><th>Module, with mesh mode<th>On 3.6.4<th>On 4.1.0</thead><tbody id="list-mesh"></tbody></table></div>
+<details><summary><span id="count-plain"></span> more modules, with ExpressLRS only</summary><p>These have a 2.4 GHz radio, and MeshCore networks use frequencies below 1 GHz. They get standard ExpressLRS without mesh mode.</p>
+<div class="scroll"><table><thead><tr><th>Module<th>On 3.6.4<th>On 4.1.0</thead><tbody id="list-plain"></tbody></table></div></details>
+<p>Modules built into a radio are not supported, because mesh mode starts only when the module is powered without one.</p></section>
 <section><h2>1. Connect</h2>
 <p>Use a USB data cable, with the module off the radio.</p>
-<label class="opt"><input type="checkbox" id="antennas"><b>Every antenna port has an antenna or dummy load</b><span>The module can transmit as soon as it restarts, and doing that without an antenna can damage it.</span></label>
+<label class="opt"><input type="checkbox" id="antennas" disabled><b>Every antenna port has an antenna or dummy load</b><span>The module can transmit as soon as it restarts, and doing that without an antenna can damage it.</span></label>
 <label class="opt"><input type="checkbox" id="slow"><b>Slower connection</b><span>Only if connecting or flashing fails.</span></label>
 <div class="row"><button id="connect" disabled>Connect</button><button id="disconnect" class="alt" hidden>Disconnect and restart module</button></div>
 <dl id="details" hidden><dt>Module</dt><dd id="d-product"></dd><dt>Binding</dt><dd id="d-binding"></dd></dl></section>
@@ -56,32 +54,36 @@ footer{padding-block:32px 48px;font-size:15px;display:grid;gap:12px}
 <p>This copies the whole module to a file, so you can return to exactly what you have now. It takes about two minutes. Keep the file private, because it can contain your WiFi password and binding.</p>
 <button id="backup">Save backup</button></fieldset>
 <fieldset class="step" id="step-choose" disabled><h2>3. Choose and flash</h2>
-<div class="group"><label class="head" for="board" style="margin:0">Module</label><select id="board"><option value="">Choose your module</option><option value="nomad">RadioMaster Nomad</option><option value="bayck-nano">BAYCKRC Nano (not tested on hardware)</option><option value="bayck-nano-gemini">BAYCKRC Nano Gemini (not tested on hardware)</option><option value="bayck-micro-gemini">BAYCKRC Micro Gemini (not tested on hardware)</option></select>
+<div class="group"><label class="head" for="board" style="margin:0">Module</label><select id="board"><option value="">Choose your module</option></select>
 <label class="opt" id="board-check" hidden><input type="checkbox" id="is-board"><b>I have checked that this is my module</b><span>The firmware on it could not be recognised. The wrong choice can damage it.</span></label></div>
-<div class="warn group" data-for="untested" hidden><p><b>Not tested on hardware.</b> This firmware has never run on a real BAYCKRC module. Save a backup first, and use it only on the bench.</p>
-<p>Mesh mode may transmit at more than 25 mW, because these modules' lowest calibrated level is 50 mW. Measure it before using it on air.</p>
+<fieldset class="group"><legend>ExpressLRS version</legend>
+<label class="opt"><input type="radio" name="elrs" value="3"><b>3.6.4</b><span>For receivers on ExpressLRS 3.x.</span></label>
+<label class="opt"><input type="radio" name="elrs" value="4"><b>4.1.0</b><span>For receivers on ExpressLRS 4.x. They cannot link with 3.x, so update the receivers too.</span></label>
+<p>Changing between 3.x and 4.x erases mesh contacts, channels and identity, and can reset other settings such as packet rate and model options.</p></fieldset>
+<div class="warn group" id="untested" hidden><p><b>Not tested on hardware.</b> This firmware has never run on a real module of this type. Save a backup first, and use it only on the bench.</p>
+<p id="over-limit"></p>
 <label class="opt"><input type="checkbox" id="accept-untested"><b>I understand, and can recover the module over USB if it fails</b></label></div>
 <fieldset class="group"><legend>Firmware</legend>
-<label class="opt"><input type="radio" name="image" value="test" checked><b>ExpressMesh, low-power test</b><span data-for="tested">Limited to 10 mW in both modes. Start here and check your setup on the bench.</span><span data-for="untested" hidden>Limited to 50 mW in ExpressLRS, and to the lowest setting in mesh mode. Start here.</span></label>
-<label class="opt"><input type="radio" name="image" value="mesh"><b>ExpressMesh, standard power</b><span data-for="tested">Normal ExpressLRS power levels up to 1 W. Mesh mode is limited to 25 mW.</span><span data-for="untested" hidden>Normal ExpressLRS power levels up to 1 W. Mesh mode uses the lowest setting.</span></label>
-<label class="opt"><input type="radio" name="image" value="standard"><b>ExpressLRS 3.6.4 only</b><span>No mesh mode. Use it for comparison or to remove ExpressMesh.</span></label></fieldset>
-<div class="group"><label class="head" for="domain" style="margin:0">ExpressLRS 900 MHz region</label><select id="domain"><option value="1">FCC915</option><option value="0">AU915</option><option value="2">EU868</option><option value="3">IN866</option></select>
+<p id="no-mesh" hidden>This module's 2.4 GHz radio cannot join a MeshCore network, so only ExpressLRS is available.</p>
+<label class="opt mesh-only"><input type="radio" name="image" id="image-test" value="test" checked><b>ExpressMesh, low-power test</b><span id="note-test"></span></label>
+<label class="opt mesh-only"><input type="radio" name="image" value="mesh"><b>ExpressMesh, standard power</b><span id="note-mesh"></span></label>
+<label class="opt"><input type="radio" name="image" id="image-standard" value="standard"><b>ExpressLRS only</b><span>No mesh mode. Use it for comparison or to remove ExpressMesh.</span></label></fieldset>
+<div class="group" id="region"><label class="head" for="domain" style="margin:0">ExpressLRS 900 MHz region</label><select id="domain"><option value="1">FCC915</option><option value="0">AU915</option><option value="2">EU868</option><option value="3">IN866</option></select>
 <p>It must match your receivers and be legal where you fly. It affects 900 MHz modes, including Gemini and X-Band, and not mesh mode. Only FCC915 has been tested, on the Nomad.</p></div>
 <fieldset class="group"><legend>Binding</legend>
 <label class="opt"><input type="radio" name="bind" id="bind-keep" checked><b>Keep what is on the module</b><span id="keep-note">Also keeps WiFi and other saved ExpressLRS settings.</span></label>
 <label class="opt"><input type="radio" name="bind" id="bind-phrase"><b>Use a binding phrase</b><span>At least 6 characters, the same phrase as your receivers.</span></label>
 <input type="text" id="phrase" aria-label="Binding phrase" autocomplete="off" spellcheck="false" disabled></fieldset>
-<p>If the module is on ExpressLRS 4.x, other settings such as packet rate and model options will be reset.</p>
 <button id="flash">Flash firmware</button></fieldset>
 <section id="next" hidden><h2>What to do next</h2>
 <p><b>To fly:</b> attach the module to your radio, then power on. Check the link and failsafe on the bench, then do a ground range test before flying.</p>
-<p><b>To use mesh mode:</b> power the module without a radio, then connect to <b>MeshCore-…</b> in the MeshCore phone app with PIN 123456. Change the PIN in the app, then power-cycle the module.</p></section>
+<p><b>To use mesh mode:</b> power the module without a radio, then connect to <b>MeshCore-…</b> in the MeshCore phone app with PIN 123456. Change the PIN in the app, then power-cycle the module. To go back to ExpressLRS, attach the radio. A module's own screen is not used in mesh mode.</p></section>
 <section><details><summary>Restore a backup</summary><fieldset class="group" id="step-restore" disabled><p>Connect first, then choose a backup file made from this same module, here or with <code>scripts/backup.sh</code>. This replaces everything on the module.</p>
 <input type="file" id="restore-file" accept=".bin" aria-label="Backup file"><button id="restore">Restore backup</button></fieldset></details>
 <details><summary>Technical log</summary><pre id="log" tabindex="0"></pre></details></section>
 </main>
 <footer class="in"><p>ExpressMesh is a prototype, bench-tested on one Nomad. Full power and range have not been tested, and this browser flasher has so far only been tested against a simulated module. You are responsible for using a frequency and power that are legal where you are. If a flash is interrupted, reconnect and flash again.</p>
-<p>GPL-3.0, with no warranty. Source for these images: <a href="https://github.com/50UR4V/ExpressMesh/tree/3f0876a">Nomad</a>, <a href="https://github.com/50UR4V/ExpressMesh/tree/9463314">BAYCKRC</a>. Flashing uses <a href="https://github.com/espressif/esptool-js">esptool-js</a> by Espressif (<a href="vendor/LICENSE-esptool-js.txt">Apache-2.0</a>). Not affiliated with ExpressLRS, MeshCore, RadioMaster or BAYCKRC.</p></footer>
+<p>GPL-3.0, with no warranty. Source for these images: <a href="https://github.com/50UR4V/ExpressMesh/tree/3f0876a">Nomad on 3.6.4</a>, <a href="https://github.com/50UR4V/ExpressMesh/tree/b7d9e73">all others</a>. Module layouts and logos are from <a href="https://github.com/ExpressLRS/targets">ExpressLRS targets</a>. Flashing uses <a href="https://github.com/espressif/esptool-js">esptool-js</a> by Espressif (<a href="vendor/LICENSE-esptool-js.txt">Apache-2.0</a>). Not affiliated with ExpressLRS, MeshCore or any module maker.</p></footer>
 <div id="bottom"><div class="in"><p id="status" role="status">Fit the antennas, then connect the module.</p><progress id="bar" hidden></progress></div></div>
 <script type="module" src="flash.js"></script>
 </body></html>

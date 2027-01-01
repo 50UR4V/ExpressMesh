@@ -2,7 +2,7 @@
 import { md5 } from "./vendor/md5.js";
 
 export const APP = [0x10000, 0x1f0000], SLOT = 1966080, FLASH = 0x400000, PARTITIONS = 0x8000, OTADATA = 0xe000;
-export const SPIFFS = 0x3d0000, SPIFFS_LEN = 0x20000, NAMES_LEN = 144, OPT_LEN = 512;
+export const SPIFFS = 0x3d0000, SPIFFS_LEN = 0x20000, NAMES_LEN = 144, OPT_LEN = 512, LAYOUT_LEN = 2048;
 // ESP32 partition table used by ExpressLRS and by RadioMaster's original firmware
 export const PARTITIONS_LEN = 0xc00, PARTITIONS_SHA = "0a8b5720e7b77ff11f1462458c3a509dee79224e5279898f26d6a2e3ae0517b7";
 
@@ -55,18 +55,20 @@ export function mergeSaved(options, spiffs) {
 export const validUid = uid => Array.isArray(uid) && uid.length === 6 && uid.every(b => Number.isInteger(b) && b >= 0 && b < 256);
 export const phraseToUid = phrase => [...md5(new TextEncoder().encode(`-DMY_BINDING_PHRASE="${phrase}"`)).subarray(0, 6)];
 
-/** A copy of `image` with these options written in, and with another board's names and pin layout if given. */
-export async function withOptions(image, changes, layout = null) {
-  const out = image.slice(), names = await namesOffset(async (o, n) => image.subarray(o, o + n));
-  if (layout) {
-    if (names + layout.length !== out.length) throw new Error("The module layout does not fit the image.");
-    out.set(layout, names);
-  }
-  const { options } = parseTrailer(out.subarray(names));
+/** The image for one module: the shared code, then the module's names, options, pin layout and logo, as ExpressLRS stores them. */
+export async function buildImage(image, module, logo, changes) {
+  const names = await namesOffset(async (o, n) => image.subarray(o, o + n)), bytes = s => new TextEncoder().encode(s);
+  const { options } = parseTrailer(image.subarray(names));
   // A fresh discriminator, so settings saved by another build are not mistaken for this one's
   const merged = { ...options, ...changes, "flash-discriminator": crypto.getRandomValues(new Uint32Array(1))[0] || 1 };
-  const json = new TextEncoder().encode(JSON.stringify(merged));
-  if (json.length >= OPT_LEN || out.length > SLOT) throw new Error("The settings do not fit in the image.");
-  out.fill(0, names + NAMES_LEN, names + NAMES_LEN + OPT_LEN).set(json, names + NAMES_LEN);
+  const parts = [[bytes(module.product), 128], [bytes(module.lua), 16], [bytes(JSON.stringify(merged)), OPT_LEN], [bytes(module.layout), LAYOUT_LEN]];
+  const out = new Uint8Array(names + NAMES_LEN + OPT_LEN + LAYOUT_LEN + (logo?.length || 0));
+  out.set(image.subarray(0, names));
+  let at = names;
+  for (const [data, size] of parts) {
+    if (data.length > size || (size > 16 && data.length === size) || out.length > SLOT) throw new Error("The settings do not fit in the image.");
+    out.set(data, at); at += size;
+  }
+  if (logo) out.set(logo, at);
   return out;
 }
