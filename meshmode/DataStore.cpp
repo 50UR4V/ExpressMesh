@@ -64,7 +64,7 @@ void DataStore::begin() {
 }
 
 #if defined(ESP32)
-  #include <SPIFFS.h>
+  #include "MeshFS.h"
   #include <nvs_flash.h>
 #elif defined(RP2040_PLATFORM)
   #include <LittleFS.h>

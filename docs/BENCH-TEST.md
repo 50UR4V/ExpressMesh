@@ -9,11 +9,11 @@ First run on the 3.6.4 base: 2026-12-31, USB power, no radio attached, two boots
 - [x] Full flash backup saved and verified with `scripts/backup.sh <port>` (it holds the original firmware, settings and any mesh identity).
       The original was ELRS 3.6.4. Backups can hold WiFi passwords and binding data, so they stay out of git.
       They do not cover the LR1121 or backpack chips' own firmware.
-- [x] Test image built with `scripts/build.sh test`
+- [x] Test image built with `scripts/build.sh 3 test nomad`
 
 If a 4.x build has run on the module, restore the original backup first: 4.x erases the settings 3.x had saved.
 
-Flash the app only (use the `-bound.bin` from `scripts/copy_binding.py` to keep the binding): `.venv/bin/python ~/.platformio/packages/tool-esptoolpy/esptool.py --chip esp32 --port <port> write_flash 0x10000 firmware/nomad-mesh-10mW-test.bin`
+Flash the app only (use the `-bound.bin` from `scripts/copy_binding.py` to keep the binding): `.venv/bin/python ~/.platformio/packages/tool-esptoolpy/esptool.py --chip esp32 --port <port> write_flash 0x10000 firmware/nomad-elrs3-test.bin`
 
 Restore the original (done and verified on 2026-12-31): `.venv/bin/python ~/.platformio/packages/tool-esptoolpy/esptool.py --chip esp32 --port <port> write_flash --flash_mode keep --flash_freq keep --flash_size keep 0 backups/<date>/flash.bin`
 
@@ -25,7 +25,7 @@ The log is on USB serial at 460800 baud.
 - [x] Log shows `Mesh mode, TEST BUILD` (`10 mW TEST BUILD` in older images) (about 14 s after reset)
 - [x] LR1121 starts: `LR1121 begin, device type ...: 0`. If not, the module restarts and tries again.
       ELRS's own chip firmware reports type 0xF3. Result: 0xF3, status 0.
-- [ ] GPIO26 (amplifier bias) is 0 V except while transmitting (`PA on` / `PA off` in the log)
+- [ ] GPIO26 (amplifier bias) matches the DAC value in the log (`power: asked ...`)
 - [ ] Second LR1121 stays quiet. Its chip select is held high, but its antenna switch state is unknown.
 - [x] Phone pairs over Bluetooth with the MeshCore Android app (default PIN 123456; change it afterwards)
 - [x] A second phone can pair after the first disconnects (one phone at a time)
@@ -47,7 +47,7 @@ The log is on USB serial at 460800 baud.
 
 - [x] A 3.x receiver links and stays linked in a 2.4 GHz mode (bench only; packet rate and duration not recorded)
 
-## ELRS mode, on the standard-power build (`scripts/build.sh mesh`)
+## ELRS mode, on the standard-power build (`scripts/build.sh 3 mesh nomad`)
 
 - [x] Boots, switches to mesh mode with no radio attached, and keeps saved settings after the flash
 - [x] Gemini links, FCC915 build (bench only; packet rate, power and duration not recorded)

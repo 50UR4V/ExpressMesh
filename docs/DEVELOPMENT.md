@@ -2,30 +2,32 @@
 
 ## Editing
 
-- `ExpressLRS/src/lib/MESHMODE` is a link to `meshmode/`, so edit `meshmode/` and rebuild.
-- After changing ExpressLRS files, refresh the patch:
+- `src/lib/MESHMODE` in both `ExpressLRS/` and `ExpressLRS-4/` is a link to `meshmode/`, so edit `meshmode/` and rebuild.
+- After changing ExpressLRS files, refresh the patch for that version:
 
   ```bash
-  git -C ExpressLRS diff -- . ':!src/lib/MESHMODE' > patches/elrs-hooks.patch
+  git -C ExpressLRS diff -- . ':!src/lib/MESHMODE' > patches/elrs-3.6.4.patch
+  git -C ExpressLRS-4 diff -- . ':!src/lib/MESHMODE' > patches/elrs-4.1.0.patch
   ```
 
 - Do not commit a binding phrase or WiFi password from `ExpressLRS/src/user_defines.txt`; it is part of that diff.
 - `setup.sh` leaves an existing `ExpressLRS/` alone. To pick up a new patch, move that folder away and run it again.
 
-## Adding a module
+## Modules
 
-Only LR1121 modules on ESP32 with 4 MB of flash and the standard antenna switch wiring (no `radio_rfsw_ctrl` in their
-ExpressLRS layout) fit the current code. Add the board to `scripts/build.sh` with its ExpressLRS target name. All boards share
-one compiled image; only the layout after the app differs. In the web flasher, mark a board as not tested on
-hardware until it has passed [BENCH-TEST.md](BENCH-TEST.md), by setting `untested` in `docs/flash/flash.js`.
+Modules with the same radio chip share one compiled image; only the names and pin layout after the app differ. Mesh mode
+supports LR1121 and SX127x radios on a classic ESP32 with 4 MB of flash. `scripts/publish_images.py` picks the modules from
+ExpressLRS's own target list. Everything is marked as not tested on hardware until it has passed
+[BENCH-TEST.md](BENCH-TEST.md); then add it to the `tested` rule in `docs/flash/flash.js`.
 
 ## Updating the web flasher
 
-`docs/flash/` is served as it is, with no build step. To publish new images, commit the source first, build all three
-targets (for BAYCKRC, name all three boards in each build command), then run:
+`docs/flash/` is served as it is, with no build step. To publish new images, commit the source first, then run:
 
 ```bash
-scripts/publish_images.py nomad|bayckrc <source commit>
+scripts/build.sh 3 all
+scripts/build.sh 4 all
+scripts/publish_images.py <source commit>
 ```
 
 It removes your home folder path from the images, stops if they hold a binding ID or WiFi details, and updates the
@@ -37,12 +39,15 @@ checksums. Also update the source links in the footer of `docs/flash/index.html`
 | Part | Version |
 |---|---|
 | ExpressLRS | 3.6.4, `b61c9e24305b2f80046a5e0b3c4edf56c4f059a3` |
+| ExpressLRS | 4.1.0, `a9d4a9cb5b5687c4c9d7e9e7fbdf44ad93651da6` |
+| ExpressLRS targets | `04f001af256bb138afd1d28d42dcf92cb1f7d709` |
 | MeshCore | `0ec908371c9e3e6c9244edff323990cfcf794a88` (companion v1.19.0) |
 | RadioLib | 7.8.1 |
 | PlatformIO | 6.2.0 |
 
 U8g2 2.34.4 and Arduino_GFX 1.2.8 are pinned by GitHub commit because the PlatformIO registry dropped them.
-NimBLE is 1.4.1, the version ELRS 3.6.4 uses; its callback signatures differ from 2.x.
+NimBLE is the version each ELRS release uses: 1.4.1 on 3.6.4, 2.3.6 on 4.1.0. Their callbacks differ, so the build sets
+`MESH_ELRS`. ELRS 4.x also uses LittleFS, which `meshmode/MeshFS.h` maps to the SPIFFS name MeshCore uses.
 
 ## Local changes to vendored MeshCore
 

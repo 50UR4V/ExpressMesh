@@ -1,9 +1,10 @@
 # Mesh mode for ExpressLRS TX modules (prototype)
 
 One optional firmware image: normal ELRS when a handset is attached, a MeshCore Bluetooth
-companion radio when it is not. Target: RadioMaster Nomad (ESP32 + LR1121).
+companion radio when it is not. Tested on the RadioMaster Nomad (ESP32 + LR1121). Also built for other ESP32 modules with an
+LR1121 or SX127x radio, and on ELRS 4.1.0, without hardware tests.
 
-**Status: based on ELRS 3.6.4. Bluetooth pairing, mode switching, and 2.4 GHz, Gemini and X-Band ELRS links work on the bench; the rest is untested. See "Before first power-on".**
+**Status, on ELRS 3.6.4: Bluetooth pairing, mode switching, and 2.4 GHz, Gemini and X-Band ELRS links work on the bench; the rest is untested. See "Before first power-on".**
 
 ## Boot flow
 
@@ -43,17 +44,19 @@ Once a handset has been heard, mesh mode cannot start until the next restart.
 ## Power amplifier
 
 Requested power is rounded down to an ELRS power step. Chip drive and DAC values come from the
-module's own hardware layout. The amplifier bias is applied only while transmitting.
-Modules without a bias pin, such as BAYCKRC dual band, are set by chip drive alone. Below their lowest ELRS step (50 mW),
-the chip is turned down by the difference, to -17 dBm at most, with its amplifier at the lowest duty cycle. That range is
-uncalibrated and has not been measured. The step choice is in `meshmode/PowerStep.h`.
+module's own hardware layout. The amplifier bias is set with the power and held, as ELRS
+does. (The bench-tested Nomad images in the web flasher are older and apply it only while transmitting.)
+Modules without a bias pin are set by chip drive alone. If a module's lowest ELRS step is 50 mW or more, the chip is turned
+down by the difference, as far as it goes, and an LR1121 also uses its lowest duty cycle. That range is uncalibrated and has
+not been measured. The step choice is in `meshmode/PowerStep.h`.
 Mesh mode is limited to 14 dBm (25 mW) in `meshmode/library.json`. ELRS mode keeps its standard power levels,
 except in the 10 mW test build.
 
 ## Bench test build
 
 `Unified_ESP32_LR1121_MESH_TEST_TX_via_UART` caps both ELRS and mesh at the 10 mW step and logs mesh mode on USB serial
-(GPIO1/3, 460800 baud). `board_config` in the build target embeds the Nomad pin layout.
+(GPIO1/3, 460800 baud). `scripts/build.sh` adds the module's pin layout after the build. SX127x modules use
+`Unified_ESP32_900_MESH_TEST_TX_via_UART`.
 
 ## Before first power-on
 
@@ -66,4 +69,5 @@ Work through [BENCH-TEST.md](BENCH-TEST.md).
 - One status LED only: blinking blue = waiting for the app, green = app connected.
 - Limited to 200 contacts and 16 channels to fit RAM and the 128 KB storage area.
 - About 117 KB of flash is left. Dropping the unused screen drivers from a Nomad-only build would free more.
-- Sources: ExpressLRS 3.6.4 (b61c9e), MeshCore companion v1.19.0, copied into `meshmode/core/`.
+- Module screens are not used in mesh mode.
+- Sources: ExpressLRS 3.6.4 (b61c9e) and 4.1.0 (a9d4a9), MeshCore companion v1.19.0, copied into `meshmode/core/`.

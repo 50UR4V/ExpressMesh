@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/assets/banner.png" alt="ExpressMesh: fly on ExpressLRS, message on MeshCore, with one module" width="100%"></p>
 
 <p align="center">
-  <img alt="Based on ExpressLRS 3.6.4" src="https://img.shields.io/badge/ExpressLRS-3.6.4-ff5a1f">
+  <img alt="Based on ExpressLRS 3.6.4 or 4.1.0" src="https://img.shields.io/badge/ExpressLRS-3.6.4_|_4.1.0-ff5a1f">
   <img alt="MeshCore companion 1.19.0" src="https://img.shields.io/badge/MeshCore-1.19.0-1d5cf0">
   <img alt="Hardware: RadioMaster Nomad" src="https://img.shields.io/badge/hardware-RadioMaster%20Nomad-15171c">
   <a href="LICENSE"><img alt="Licence: GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-5b606c"></a>
@@ -42,24 +42,27 @@ To leave mesh mode, power-cycle the module with the radio attached. Attaching a 
 | Gemini and X-Band ELRS links, FCC915 | Work on the bench with the standard-power build |
 | 900 MHz-only ELRS modes | Not tested |
 | Failsafe when the radio is switched off | Works on the bench in the modes the tester flies |
+| ExpressLRS 4.1.0 builds, and every module other than the Nomad | Compiled, not tested on hardware |
 | Full power and range | Not tested |
 
 The full checklist is in [docs/BENCH-TEST.md](docs/BENCH-TEST.md).
 
 ## What you need
 
-- A RadioMaster Nomad (ESP32 with two LR1121 radios). BAYCKRC dual-band modules have firmware that is
-  [not tested on hardware](#bayckrc-dual-band-modules-not-tested-on-hardware). No other module is supported.
-- Receivers on **ExpressLRS 3.x**. This is based on 3.6.4 and will not link to 4.x receivers.
+- A RadioMaster Nomad (ESP32 with two LR1121 radios), the only module tested. Other ESP32 modules have firmware that is
+  [not tested on hardware](#other-modules-not-tested-on-hardware).
+- Receivers on **ExpressLRS 3.x** for the 3.6.4 build, or **4.x** for the 4.1.0 build. The two series cannot link with each
+  other. Everything marked as working above was tested on 3.6.4 only.
 - To flash from the browser: Chrome or Edge on a computer, and a USB data cable.
-- To build it yourself: macOS or Linux with git, Python 3 and about 2 GB of free space. Builds have only been tested on macOS.
+- To build it yourself: macOS or Linux with git, Python 3 and about 5 GB of free space. Builds have only been tested on macOS.
 - For mesh mode, the MeshCore phone app.
 
 ## Flash from the browser
 
 **Fit an antenna or dummy load to every port first.** Then open the [web flasher](https://50ur4v.github.io/ExpressMesh/flash/) in Chrome or Edge and
 connect the module by USB. It saves a full backup, installs a prebuilt image, keeps your binding or sets a new phrase, and
-lets you choose the 900 MHz region. It covers the Nomad, and BAYCKRC dual-band modules as **not tested on hardware**. It can also restore a backup. Nothing read from the module leaves your computer.
+lets you choose the module, ExpressLRS 3.6.4 or 4.1.0, and the 900 MHz region. Everything except the Nomad on 3.6.4 is
+marked **not tested on hardware**. It can also restore a backup. Nothing read from the module leaves your computer.
 
 To build and flash from the command line instead, continue below.
 
@@ -73,36 +76,42 @@ scripts/setup.sh
 
 **Set your regulatory domain before building.** The default is `FCC_915`. It applies only to
 ELRS 900 MHz modes, including Gemini and X-Band, not to mesh mode. To change it, edit
-`ExpressLRS/src/user_defines.txt` and leave exactly one 900 MHz `Regulatory_Domain` line uncommented. It must match your
+`src/user_defines.txt` in `ExpressLRS/` (3.6.4) or `ExpressLRS-4/` (4.1.0) and leave exactly one 900 MHz `Regulatory_Domain` line uncommented. It must match your
 receivers, or 900 MHz modes will not link.
 
 Then build the 10 mW test image:
 
 ```bash
-scripts/build.sh test
+scripts/build.sh 3 test nomad
 ```
 
 | Command | Output in `firmware/` | Use |
 |---|---|---|
-| `scripts/build.sh test` | `nomad-mesh-10mW-test.bin` | Limited to 10 mW in both modes. **Start here.** |
-| `scripts/build.sh mesh` | `nomad-mesh.bin` | Standard ELRS power levels up to 1 W; mesh mode limited to 25 mW |
-| `scripts/build.sh standard` | `nomad-standard.bin` | ExpressLRS without mesh mode, for comparison |
+| `scripts/build.sh 3 test nomad` | `nomad-elrs3-test.bin` | Limited to 10 mW in both modes. **Start here.** |
+| `scripts/build.sh 3 mesh nomad` | `nomad-elrs3-mesh.bin` | Standard ELRS power levels up to 1 W; mesh mode limited to 25 mW |
+| `scripts/build.sh 3 standard nomad` | `nomad-elrs3-standard.bin` | ExpressLRS without mesh mode, for comparison |
 
-### BAYCKRC dual-band modules (not tested on hardware)
+Use `4` instead of `3` for ExpressLRS 4.1.0.
+
+### Other modules (not tested on hardware)
 
 **Nobody has run these builds on a real module yet.** Use them only if you can recover the module over USB and measure its
-output. The web flasher offers them with that warning. To build them yourself, add the board name to any build command:
+output. Build them with the module's [ExpressLRS target name](https://github.com/ExpressLRS/targets/blob/master/targets.json):
 
-| Module | Example |
+```bash
+scripts/build.sh 3 test radiomaster.tx_900.bandit
+```
+
+| Modules | What they get |
 |---|---|
-| 900/2400 Dual Band 1W Nano | `scripts/build.sh test bayck-nano` |
-| 900/2400 Dual Band 1W Nano Gemini | `scripts/build.sh test bayck-nano-gemini` |
-| 900/2400 Dual Band 1W Micro Gemini | `scripts/build.sh test bayck-micro-gemini` |
+| ESP32 with LR1121 (dual band, 900 MHz) or SX127x (900 MHz) | ExpressMesh or standard ExpressLRS |
+| ESP32 with SX128x, or a 2.4 GHz-only LR1121 module | Standard ExpressLRS only. MeshCore networks use frequencies below 1 GHz |
+| Modules built into a radio, and STM32, ESP8285, ESP32-C3 and ESP32-S3 modules | Not supported |
 
-- **Mesh power may exceed 25 mW.** The lowest level ExpressLRS defines for these modules is 50 mW. Mesh mode turns the
-  radio chip down as far as it goes, but the real output is unknown until it is measured.
-- The test build keeps ELRS at 50 mW, not 10 mW, for the same reason.
-- These modules have no button in their ExpressLRS layout, so leave mesh mode by power-cycling with the radio attached.
+- **Mesh power may exceed 25 mW** on modules whose lowest ExpressLRS level is 50 mW or more. Mesh mode turns the radio chip
+  down as far as it goes, but the real output is unknown until it is measured. The web flasher shows the level.
+- The test build keeps ELRS at the module's lowest level if that is above 10 mW.
+- Only button 1 of modules that list a single button leaves mesh mode. On others, power-cycle with the radio attached.
 
 ## Flash from the command line
 
@@ -118,19 +127,19 @@ output. The web flasher offers them with that warning. To build them yourself, a
    Keep the backup private. It can contain your WiFi password and binding ID.
 
 2. **Keep your binding (optional).** If the module was running ELRS 3.x, copy its binding ID into the new image so your
-   receivers do not need rebinding. This writes `firmware/nomad-mesh-10mW-test-bound.bin`.
+   receivers do not need rebinding. This writes `firmware/nomad-elrs3-test-bound.bin`.
 
    ```bash
-   scripts/copy_binding.py backups/<date>/flash.bin firmware/nomad-mesh-10mW-test.bin
+   scripts/copy_binding.py backups/<date>/flash.bin firmware/nomad-elrs3-test.bin
    ```
 
 3. **Flash the image.** Use the `-bound.bin` file instead if you made one.
 
    ```bash
-   .venv/bin/python ~/.platformio/packages/tool-esptoolpy/esptool.py --chip esp32 --port <port> write_flash 0x10000 firmware/nomad-mesh-10mW-test.bin
+   .venv/bin/python ~/.platformio/packages/tool-esptoolpy/esptool.py --chip esp32 --port <port> write_flash 0x10000 firmware/nomad-elrs3-test.bin
    ```
 
-If the module was running ELRS 4.x, its saved settings will be erased, because 3.x and 4.x store them differently.
+Changing between ELRS 3.x and 4.x erases saved settings and mesh data, because they store them differently. The binding copied above is kept.
 
 To go back to exactly what you had before:
 
@@ -171,7 +180,7 @@ default settings have not been confirmed, including for India.
 | Path | Contents |
 |---|---|
 | [`meshmode/`](meshmode) | Mesh mode. `core/` is a copy of MeshCore with small changes |
-| [`patches/elrs-hooks.patch`](patches/elrs-hooks.patch) | The changes made to ExpressLRS |
+| [`patches/`](patches) | The changes made to ExpressLRS 3.6.4 and 4.1.0 |
 | [`scripts/`](scripts) | Setup, build, backup and binding tools |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Design, memory use and known gaps |
 | [`docs/BENCH-TEST.md`](docs/BENCH-TEST.md) | Test checklist and results |
@@ -179,7 +188,7 @@ default settings have not been confirmed, including for India.
 | [`docs/flash/`](docs/flash) | Web flasher and the prebuilt images it installs |
 | [`docs/index.html`](docs/index.html) | Project landing page. Artwork is in `docs/assets/` |
 
-`ExpressLRS/`, `firmware/` and `backups/` are created locally and are not committed.
+`ExpressLRS/`, `ExpressLRS-4/`, `firmware/` and `backups/` are created locally and are not committed.
 
 ## Contributing
 
