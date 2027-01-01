@@ -1,0 +1,17 @@
+{
+  "source": "3f0876a",
+  "images": {
+    "nomad-mesh-10mW-test.bin": {
+      "size": 1853984,
+      "sha256": "d636592f8d5573c3579ca693d49c936ea424a70b569414325d0e35b8c1bff238"
+    },
+    "nomad-mesh.bin": {
+      "size": 1845952,
+      "sha256": "cd657f8b353ddb2d39a26541adb1e94b9833a6b0cbeb2dbb19bb0c407687f044"
+    },
+    "nomad-standard.bin": {
+      "size": 1651184,
+      "sha256": "d9ace63633556cb577777954290bcb50ab38bc1c81f00471fdd8f641bba2eb09"
+    }
+  }
+}

@@ -12,6 +12,19 @@
 - Do not commit a binding phrase or WiFi password from `ExpressLRS/src/user_defines.txt`; it is part of that diff.
 - `setup.sh` leaves an existing `ExpressLRS/` alone. To pick up a new patch, move that folder away and run it again.
 
+## Updating the web flasher
+
+`docs/flash/` is served as it is, with no build step. To publish new images, commit the source first, build all three
+targets, then run:
+
+```bash
+scripts/publish_images.py <source commit>
+```
+
+It removes your home folder path from the images, stops if they hold a binding ID or WiFi details, and updates the
+checksums. Also update the source link in the footer of `docs/flash/index.html`. `vendor/` holds esptool-js 0.8.1
+(`bundle.js` and `lib/md5.js`), unmodified.
+
 ## Pinned versions
 
 | Part | Version |

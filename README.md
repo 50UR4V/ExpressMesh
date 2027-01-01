@@ -7,7 +7,7 @@
   <a href="LICENSE"><img alt="Licence: GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-5b606c"></a>
 </p>
 
-<p align="center"><a href="https://50ur4v.github.io/ExpressMesh/"><b>Website</b></a> · <a href="#build">Build</a> · <a href="#flash">Flash</a> · <a href="#use-mesh-mode">Use mesh mode</a> · <a href="docs/ARCHITECTURE.md">Architecture</a> · <a href="#contributing">Contribute</a></p>
+<p align="center"><a href="https://50ur4v.github.io/ExpressMesh/"><b>Website</b></a> · <a href="https://50ur4v.github.io/ExpressMesh/flash/"><b>Web flasher</b></a> · <a href="#build">Build</a> · <a href="#flash-from-the-browser">Flash</a> · <a href="#use-mesh-mode">Use mesh mode</a> · <a href="docs/ARCHITECTURE.md">Architecture</a> · <a href="#contributing">Contribute</a></p>
 
 # ExpressMesh
 
@@ -37,6 +37,7 @@ To leave mesh mode, power-cycle the module with the radio attached. Attaching a 
 | 2.4 GHz ELRS link to a 3.x receiver | Works on the bench at 10 mW |
 | Switching modes at power-on, with ELRS settings kept | Works |
 | Settings, binding and mesh identity kept after a reflash | Works, using `copy_binding.py` |
+| Web flasher | Tested against a simulated module, not yet on a real one |
 | Sending and receiving mesh messages | Not tested, needs a second MeshCore device |
 | Gemini and X-Band ELRS links, FCC915 | Work on the bench with the standard-power build |
 | 900 MHz-only ELRS modes | Not tested |
@@ -49,12 +50,19 @@ The full checklist is in [docs/BENCH-TEST.md](docs/BENCH-TEST.md).
 
 - A RadioMaster Nomad (ESP32 with two LR1121 radios). No other module is supported.
 - Receivers on **ExpressLRS 3.x**. This is based on 3.6.4 and will not link to 4.x receivers.
-- macOS or Linux with git, Python 3 and about 2 GB of free space. Builds have only been tested on macOS.
+- To flash from the browser: Chrome or Edge on a computer, and a USB data cable.
+- To build it yourself: macOS or Linux with git, Python 3 and about 2 GB of free space. Builds have only been tested on macOS.
 - For mesh mode, the MeshCore phone app.
 
-## Build
+## Flash from the browser
 
-There are no prebuilt images yet.
+**Fit an antenna or dummy load to every port first.** Then open the [web flasher](https://50ur4v.github.io/ExpressMesh/flash/) in Chrome or Edge and
+connect the module by USB. It saves a full backup, installs a prebuilt image, keeps your binding or sets a new phrase, and
+lets you choose the 900 MHz region. It can also restore a backup. Nothing read from the module leaves your computer.
+
+To build and flash from the command line instead, continue below.
+
+## Build
 
 ```bash
 git clone https://github.com/50UR4V/ExpressMesh.git
@@ -79,7 +87,7 @@ scripts/build.sh test
 | `scripts/build.sh mesh` | `nomad-mesh.bin` | Standard ELRS power levels up to 1 W; mesh mode limited to 25 mW |
 | `scripts/build.sh standard` | `nomad-standard.bin` | ExpressLRS without mesh mode, for comparison |
 
-## Flash
+## Flash from the command line
 
 **Fit an antenna or dummy load to every port before you power the module.** Then connect it by USB, and replace `<port>` with its serial port, for example
 `/dev/cu.usbserial-0001`. Build first, because that also downloads the flashing tool.
@@ -151,6 +159,7 @@ default settings have not been confirmed, including for India.
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Design, memory use and known gaps |
 | [`docs/BENCH-TEST.md`](docs/BENCH-TEST.md) | Test checklist and results |
 | [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) | Editing workflow and pinned versions |
+| [`docs/flash/`](docs/flash) | Web flasher and the prebuilt images it installs |
 | [`docs/index.html`](docs/index.html) | Project landing page. Artwork is in `docs/assets/` |
 
 `ExpressLRS/`, `firmware/` and `backups/` are created locally and are not committed.
@@ -170,6 +179,7 @@ ExpressMesh is licensed under [GPL-3.0](LICENSE), following ExpressLRS. It comes
 
 - [ExpressLRS](https://github.com/ExpressLRS/ExpressLRS), GPL-3.0
 - [MeshCore](https://github.com/meshcore-dev/MeshCore), [MIT](meshmode/core/LICENSE-MeshCore.txt)
+- [esptool-js](https://github.com/espressif/esptool-js), [Apache-2.0](docs/flash/vendor/LICENSE-esptool-js.txt), used by the web flasher
 - [Ed25519 by Orson Peters](https://github.com/orlp/ed25519), [zlib](meshmode/core/LICENSE-ed25519.txt)
 
 This is an independent project. It is not affiliated with or endorsed by ExpressLRS, MeshCore or RadioMaster.
