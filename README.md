@@ -48,8 +48,8 @@ The full checklist is in [docs/BENCH-TEST.md](docs/BENCH-TEST.md).
 
 ## What you need
 
-- A RadioMaster Nomad (ESP32 with two LR1121 radios). BAYCKRC dual-band modules can be built for but are
-  [untested](#bayckrc-dual-band-modules-untested). No other module is supported.
+- A RadioMaster Nomad (ESP32 with two LR1121 radios). BAYCKRC dual-band modules have firmware that is
+  [not tested on hardware](#bayckrc-dual-band-modules-not-tested-on-hardware). No other module is supported.
 - Receivers on **ExpressLRS 3.x**. This is based on 3.6.4 and will not link to 4.x receivers.
 - To flash from the browser: Chrome or Edge on a computer, and a USB data cable.
 - To build it yourself: macOS or Linux with git, Python 3 and about 2 GB of free space. Builds have only been tested on macOS.
@@ -59,7 +59,7 @@ The full checklist is in [docs/BENCH-TEST.md](docs/BENCH-TEST.md).
 
 **Fit an antenna or dummy load to every port first.** Then open the [web flasher](https://50ur4v.github.io/ExpressMesh/flash/) in Chrome or Edge and
 connect the module by USB. It saves a full backup, installs a prebuilt image, keeps your binding or sets a new phrase, and
-lets you choose the 900 MHz region. It can also restore a backup. Nothing read from the module leaves your computer.
+lets you choose the 900 MHz region. It covers the Nomad, and BAYCKRC dual-band modules as **not tested on hardware**. It can also restore a backup. Nothing read from the module leaves your computer.
 
 To build and flash from the command line instead, continue below.
 
@@ -88,10 +88,10 @@ scripts/build.sh test
 | `scripts/build.sh mesh` | `nomad-mesh.bin` | Standard ELRS power levels up to 1 W; mesh mode limited to 25 mW |
 | `scripts/build.sh standard` | `nomad-standard.bin` | ExpressLRS without mesh mode, for comparison |
 
-### BAYCKRC dual-band modules (untested)
+### BAYCKRC dual-band modules (not tested on hardware)
 
 **Nobody has run these builds on a real module yet.** Use them only if you can recover the module over USB and measure its
-output. The web flasher does not offer them. Add the board name to any build command:
+output. The web flasher offers them with that warning. To build them yourself, add the board name to any build command:
 
 | Module | Example |
 |---|---|

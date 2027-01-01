@@ -1,17 +1,47 @@
 {
-  "source": "3f0876a",
-  "images": {
-    "nomad-mesh-10mW-test.bin": {
-      "size": 1853984,
-      "sha256": "d636592f8d5573c3579ca693d49c936ea424a70b569414325d0e35b8c1bff238"
-    },
-    "nomad-mesh.bin": {
-      "size": 1845952,
-      "sha256": "cd657f8b353ddb2d39a26541adb1e94b9833a6b0cbeb2dbb19bb0c407687f044"
-    },
-    "nomad-standard.bin": {
-      "size": 1651184,
-      "sha256": "d9ace63633556cb577777954290bcb50ab38bc1c81f00471fdd8f641bba2eb09"
-    }
+  "nomad-mesh-10mW-test.bin": {
+    "size": 1853984,
+    "sha256": "d636592f8d5573c3579ca693d49c936ea424a70b569414325d0e35b8c1bff238",
+    "source": "3f0876a"
+  },
+  "nomad-mesh.bin": {
+    "size": 1845952,
+    "sha256": "cd657f8b353ddb2d39a26541adb1e94b9833a6b0cbeb2dbb19bb0c407687f044",
+    "source": "3f0876a"
+  },
+  "nomad-standard.bin": {
+    "size": 1651184,
+    "sha256": "d9ace63633556cb577777954290bcb50ab38bc1c81f00471fdd8f641bba2eb09",
+    "source": "3f0876a"
+  },
+  "bayck-mesh-test.bin": {
+    "size": 1854192,
+    "sha256": "3d74d3da8e278d3f7a07ee0487d385e528da296e506111d4cdf38b33649c3fdd",
+    "source": "9463314"
+  },
+  "bayck-mesh.bin": {
+    "size": 1846080,
+    "sha256": "4d2e4a7d2ac8e73f8c1efd4d51015dd8a2b0b7eb76a0a1a6aa43fe96974005d7",
+    "source": "9463314"
+  },
+  "layout-bayck-nano.bin": {
+    "size": 2704,
+    "sha256": "10d4f10dd771df6823b07ac52af730f4304b3982a0649a4fa66c0f2536a27649",
+    "source": "9463314"
+  },
+  "layout-bayck-nano-gemini.bin": {
+    "size": 2704,
+    "sha256": "c439517d0737fe7515889cd0de359e66f87db62eaa7914c87517b0a3f901e151",
+    "source": "9463314"
+  },
+  "layout-bayck-micro-gemini.bin": {
+    "size": 2704,
+    "sha256": "1e7b7ea51162d047d0dd601483c76dd96255f5bda00e8d71a4b9260bf0ec472d",
+    "source": "9463314"
+  },
+  "bayck-standard.bin": {
+    "size": 1651184,
+    "sha256": "e07f86488c28834dff241c3dce5745b04c57ea2516d913f96fe1f04e8571ec17",
+    "source": "9463314"
   }
 }

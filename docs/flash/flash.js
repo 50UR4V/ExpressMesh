@@ -2,6 +2,15 @@ import { ESPLoader, Transport } from "./vendor/esptool.js";
 import * as img from "./image.js";
 
 const $ = id => document.getElementById(id);
+// Firmware by board. `layout` is the board's own names and pins, written over the ones in a shared image.
+const BOARDS = {
+  nomad: { name: "RadioMaster Nomad", images: { test: "nomad-mesh-10mW-test.bin", mesh: "nomad-mesh.bin", standard: "nomad-standard.bin" } },
+};
+for (const [id, name] of [["nano", "Nano"], ["nano-gemini", "Nano Gemini"], ["micro-gemini", "Micro Gemini"]])
+  BOARDS[`bayck-${id}`] = { name: `BAYCKRC 900/2400 Dual Band 1W ${name}`, untested: true, layout: `layout-bayck-${id}.bin`,
+    images: { test: "bayck-mesh-test.bin", mesh: "bayck-mesh.bin", standard: "bayck-standard.bin" } };
+const boardOf = product => /nomad/i.test(product) ? "nomad" : Object.keys(BOARDS).find(id => `${BOARDS[id].name} TX` === product);
+
 let loader, transport, module, busy = false;
 
 const log = line => { $("log").textContent += line + "\n"; $("log").scrollTop = $("log").scrollHeight; };
@@ -17,7 +26,10 @@ function refresh() {
   $("step-backup").disabled = $("step-choose").disabled = $("step-restore").disabled = !ready;
   const phrase = $("bind-phrase").checked;
   $("phrase").disabled = !phrase;
-  $("flash").disabled = !ready || (phrase && $("phrase").value.trim().length < 6) || (module && !module.product && !$("is-nomad").checked);
+  const board = BOARDS[$("board").value];
+  document.querySelectorAll("[data-for]").forEach(el => { el.hidden = !board || (el.dataset.for === "untested") !== !!board.untested; });
+  $("flash").disabled = !ready || !board || (phrase && $("phrase").value.trim().length < 6)
+    || (!module.product && !$("is-board").checked) || (board.untested && !$("accept-untested").checked);
   $("restore").disabled = !ready || !$("restore-file").files.length;
 }
 
@@ -58,14 +70,14 @@ async function connect() {
     fail("Could not connect. Close any other program using the port, try another USB data cable, replug the module, or tick \"Slower connection\".");
   }
   const size = await loader.detectFlashSize();
-  if (loader.chip.CHIP_NAME !== "ESP32" || size !== "4MB") fail("This is not a RadioMaster Nomad: it needs an ESP32 with 4 MB of flash. Nothing was changed.");
+  if (loader.chip.CHIP_NAME !== "ESP32" || size !== "4MB") fail("This is not a supported module: it needs an ESP32 with 4 MB of flash. Nothing was changed.");
   say("Reading the module's settings…");
   if (await img.sha256(await read(img.PARTITIONS, img.PARTITIONS_LEN)) !== img.PARTITIONS_SHA)
-    fail("This module's memory layout is not the one ExpressLRS 3.x uses on the Nomad. Nothing was changed.");
+    fail("This module's memory layout is not the one ExpressLRS 3.x uses. Nothing was changed.");
   const slot = img.activeSlot(await read(img.OTADATA, 0x2000)), base = img.APP[slot];
   const names = await img.namesOffset((o, n) => read(base + o, n));
   let { product, options } = names === null ? {} : img.parseTrailer(await read(base + names, img.NAMES_LEN + img.OPT_LEN));
-  if (product && !/nomad/i.test(product)) fail(`This module reports itself as "${product}". Only the RadioMaster Nomad is supported. Nothing was changed.`);
+  if (product && !boardOf(product)) fail(`This module reports itself as "${product}", which is not supported. Nothing was changed.`);
   let conflict = false;
   if (options) ({ options, conflict } = img.mergeSaved(options, await read(img.SPIFFS, img.SPIFFS_LEN)));
   show({ slot, product, options, conflict });
@@ -82,7 +94,10 @@ function show(found) {
   $("bind-keep").disabled = conflict;
   $(conflict ? "bind-phrase" : "bind-keep").checked = true;
   $("domain").value = [0, 1, 2, 3].includes(options?.domain) ? options.domain : 1;
-  $("nomad-check").hidden = !!product;
+  $("board").value = product ? boardOf(product) : "";
+  $("board").disabled = !!product;
+  $("is-board").checked = $("accept-untested").checked = false;
+  $("board-check").hidden = !!product;
   say("Connected. Save a backup before you flash.", "good");
 }
 
@@ -92,7 +107,7 @@ async function backup() {
   for (let at = 0; at < out.length; at += step)
     out.set(await read(at, step, (_, n) => progress(at + n, out.length)), at); // each part is checked against the module's MD5
   const url = URL.createObjectURL(new Blob([out])), a = document.createElement("a");
-  a.href = url; a.download = `nomad-backup-${new Date().toISOString().slice(0, 19).replace(/[-:]/g, "").replace("T", "-")}.bin`;
+  a.href = url; a.download = `module-backup-${new Date().toISOString().slice(0, 19).replace(/[-:]/g, "").replace("T", "-")}.bin`;
   a.click(); setTimeout(() => URL.revokeObjectURL(url), 60000);
   say("Backup read and verified. Check that the file is in your downloads folder, and keep it private.", "good");
 }
@@ -110,20 +125,27 @@ async function fetchBytes(name) {
 }
 
 async function flash() {
-  const name = document.querySelector("[name=image]:checked").value;
+  const board = BOARDS[$("board").value], kind = document.querySelector("[name=image]:checked").value;
   say("Downloading the firmware…");
   const manifest = JSON.parse(new TextDecoder().decode(await fetchBytes("manifest.json")));
-  const image = await fetchBytes(name), boot = module.slot ? await fetchBytes("boot_app0.bin") : null;
-  if (await img.sha256(image) !== manifest.images[name].sha256) fail("The firmware download was damaged. Nothing was changed. Please try again.");
+  const fetchChecked = async name => {
+    const data = await fetchBytes(name);
+    if (await img.sha256(data) !== manifest[name]?.sha256) fail("The firmware download was damaged. Nothing was changed. Please try again.");
+    return data;
+  };
+  const image = await fetchChecked(board.images[kind]), layout = board.layout ? await fetchChecked(board.layout) : null;
+  const boot = module.slot ? await fetchBytes("boot_app0.bin") : null;
   const changes = { ...(module.options || {}) };
   if ($("bind-phrase").checked) changes.uid = img.phraseToUid($("phrase").value.trim());
   changes.domain = Number($("domain").value);
-  const data = await img.withOptions(image, changes);
+  const data = await img.withOptions(image, changes, layout);
+  if (boardOf(img.parseTrailer(data.subarray(await img.namesOffset(async (o, n) => data.subarray(o, o + n)))).product) !== $("board").value)
+    fail("The firmware does not match the module. Nothing was changed.");
   say("Writing the firmware. Do not unplug the module…");
   await write(data, img.APP[0]); // esptool-js compares MD5 afterwards
   if (boot) await write(boot, img.OTADATA); // start the slot just written, only once it has been verified
   await restart();
-  say(name === "nomad-standard.bin" ? "Done. The firmware was verified and the module restarted in ExpressLRS."
+  say(kind === "standard" ? "Done. The firmware was verified and the module restarted in ExpressLRS."
     : "Done. The firmware was verified and the module restarted. With no radio attached, it changes to mesh mode after about 10 seconds.", "good");
   $("next").hidden = false;
 }
@@ -132,7 +154,7 @@ async function restore() {
   const data = new Uint8Array(await $("restore-file").files[0].arrayBuffer());
   const parts = data.slice(img.PARTITIONS, img.PARTITIONS + img.PARTITIONS_LEN);
   if (data.length !== img.FLASH || data[0x1000] !== 0xe9 || await img.sha256(parts) !== img.PARTITIONS_SHA) {
-    say("That file is not a full Nomad backup. Nothing was changed.", "bad");
+    say("That file is not a full module backup. Nothing was changed.", "bad");
     return;
   }
   say("Restoring the backup. Do not unplug the module…");

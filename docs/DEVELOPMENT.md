@@ -16,20 +16,20 @@
 
 Only LR1121 modules on ESP32 with 4 MB of flash and the standard antenna switch wiring (no `radio_rfsw_ctrl` in their
 ExpressLRS layout) fit the current code. Add the board to `scripts/build.sh` with its ExpressLRS target name. All boards share
-one compiled image; only the layout after the app differs. Do not add a board to the web flasher before it has passed
-[BENCH-TEST.md](BENCH-TEST.md) on real hardware.
+one compiled image; only the layout after the app differs. In the web flasher, mark a board as not tested on
+hardware until it has passed [BENCH-TEST.md](BENCH-TEST.md), by setting `untested` in `docs/flash/flash.js`.
 
 ## Updating the web flasher
 
 `docs/flash/` is served as it is, with no build step. To publish new images, commit the source first, build all three
-targets, then run:
+targets (for BAYCKRC, name all three boards in each build command), then run:
 
 ```bash
-scripts/publish_images.py <source commit>
+scripts/publish_images.py nomad|bayckrc <source commit>
 ```
 
 It removes your home folder path from the images, stops if they hold a binding ID or WiFi details, and updates the
-checksums. Also update the source link in the footer of `docs/flash/index.html`. `vendor/` holds esptool-js 0.8.1
+checksums. Also update the source links in the footer of `docs/flash/index.html`. `vendor/` holds esptool-js 0.8.1
 (`bundle.js` and `lib/md5.js`), unmodified.
 
 ## Pinned versions

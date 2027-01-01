@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Prepare the built images for the web flasher in docs/flash/firmware/.
+"""Prepare built images for the web flasher in docs/flash/firmware/.
 
-Usage: scripts/publish_images.py <commit the images were built from>
+Usage: scripts/publish_images.py nomad|bayckrc <commit the images were built from>
 
 The compiler stores full source paths, which include your user name, in the images. This overwrites that part of each
 path with a neutral one of the same length and recalculates the image checksum and hash. No code changes.
 It stops if an image contains a binding ID or WiFi details.
+
+BAYCKRC modules run the same code, so it is published once, with a small file per module holding its names and layout.
 """
 import hashlib
 import json
@@ -16,8 +18,12 @@ import sys
 
 from copy_binding import options, trailer
 
-IMAGES = ("nomad-mesh-10mW-test.bin", "nomad-mesh.bin", "nomad-standard.bin")
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+OUT = ROOT / "docs/flash/firmware"
+NOMAD = ("nomad-mesh-10mW-test.bin", "nomad-mesh.bin", "nomad-standard.bin")
+BAYCKRC = ("bayck-nano", "bayck-nano-gemini", "bayck-micro-gemini")
 PRIVATE = {"uid", "wifi-ssid", "wifi-password"}
+NAMES_LEN = 144
 
 
 def clean(data):
@@ -38,25 +44,40 @@ def clean(data):
     return bytes(data)
 
 
+def load(name):
+    """The cleaned image, and where its names and layout start."""
+    data = (ROOT / "firmware" / name).read_bytes()
+    at = trailer(data, 0)
+    found = PRIVATE & set(options(data, at))
+    if found:
+        sys.exit(f"{name} contains private options: {', '.join(sorted(found))}")
+    return clean(data), at - NAMES_LEN
+
+
 def main():
-    if len(sys.argv) != 2:
+    if len(sys.argv) != 3 or sys.argv[1] not in ("nomad", "bayckrc"):
         sys.exit(__doc__)
-    root = pathlib.Path(__file__).resolve().parent.parent
-    out = root / "docs/flash/firmware"
-    out.mkdir(parents=True, exist_ok=True)
-    manifest = {"source": sys.argv[1], "images": {}}
-    for name in IMAGES:
-        data = (root / "firmware" / name).read_bytes()
-        found = PRIVATE & set(options(data, trailer(data, 0)))
-        if found:
-            sys.exit(f"{name} contains private options: {', '.join(sorted(found))}")
-        data = clean(data)
-        (out / name).write_bytes(data)
-        manifest["images"][name] = {"size": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+    files = {}
+    if sys.argv[1] == "nomad":
+        files = {name: load(name)[0] for name in NOMAD}
+    else:
+        for kind in ("mesh-test", "mesh", "standard"):
+            images = {board: load(f"{board}-{kind}.bin") for board in BAYCKRC}
+            if len({data[:at] for data, at in images.values()}) != 1:
+                sys.exit(f"The {kind} images do not share the same code. Build them in one scripts/build.sh command.")
+            files[f"bayck-{kind}.bin"] = images[BAYCKRC[0]][0]
+            if kind == "mesh":
+                files.update({f"layout-{board}.bin": data[at:] for board, (data, at) in images.items()})
+    OUT.mkdir(parents=True, exist_ok=True)
+    path = OUT / "manifest.json"
+    manifest = json.loads(path.read_text()) if path.exists() else {}
+    for name, data in files.items():
+        (OUT / name).write_bytes(data)
+        manifest[name] = {"size": len(data), "sha256": hashlib.sha256(data).hexdigest(), "source": sys.argv[2]}
         print(name, len(data))
-    build = root / "ExpressLRS/src/.pio/build/Unified_ESP32_LR1121_MESH_TX_via_UART"
-    shutil.copyfile(build / "boot_app0.bin", out / "boot_app0.bin")
-    (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    build = ROOT / "ExpressLRS/src/.pio/build/Unified_ESP32_LR1121_MESH_TX_via_UART"
+    shutil.copyfile(build / "boot_app0.bin", OUT / "boot_app0.bin")
+    path.write_text(json.dumps(manifest, indent=2) + "\n")
 
 
 if __name__ == "__main__":
